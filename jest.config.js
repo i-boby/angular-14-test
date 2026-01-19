@@ -5,13 +5,14 @@ module.exports = {
   testEnvironment: 'jsdom',
 
   transform: {
-    '^.+\\.(ts|js|html)$': [
-      'ts-jest',
-      {
-        tsconfig: 'tsconfig.spec.json',
-        isolatedModules: true,
-      },
-    ],
+    '^.+\\.(ts|js|mjs|html|svg)$': 'jest-preset-angular',
+  },
+
+  globals: {
+    'ts-jest': {
+      tsconfig: '<rootDir>/tsconfig.spec.json',
+      stringifyContentPathRegex: '\\.(html|svg)$',
+    },
   },
 
   transformIgnorePatterns: [
