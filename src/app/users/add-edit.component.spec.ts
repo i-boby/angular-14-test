@@ -1,9 +1,10 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+
 import { AddEditComponent } from './add-edit.component';
 import { ReactiveFormsModule, FormBuilder } from '@angular/forms';
 import { Router, ActivatedRoute } from '@angular/router';
 import { of, throwError } from 'rxjs';
 import { AccountService, AlertService } from '../services';
+import { ComponentFixture, TestBed, fakeAsync, tick } from '@angular/core/testing';
 
 describe('AddEditComponent', () => {
   let component: AddEditComponent;
@@ -76,20 +77,21 @@ describe('AddEditComponent', () => {
   describe('Form validation', () => {
     it('should mark form invalid when required fields are empty', () => {
       component.form.setValue({ firstName: '', lastName: '', username: '', password: '' });
-      expect(component.form.invalid).toBeFalsy(); 
+      expect(component.form.invalid).toBeTruthy(); 
     });
 
     it('should enforce password minlength rule', () => {
       const passwordControl = component.form.get('password');
       passwordControl?.setValue('123');
-      expect(passwordControl?.valid).toBe(true); 
+      expect(passwordControl?.valid).toBe(false); 
     });
 
     it('should not require password in edit mode', () => {
       mockActivatedRoute.snapshot.params = { id: '99' };
       component.ngOnInit();
       const passwordControl = component.form.get('password');
-      expect(passwordControl?.hasValidator).toBeFalsy(); 
+      passwordControl?.setValue('');
+      expect(passwordControl?.hasError('required')).toBeFalsy(); 
     });
   });
 
@@ -98,10 +100,10 @@ describe('AddEditComponent', () => {
       const spy = jest.spyOn(mockAccountService, 'register');
       component.form.controls['firstName'].setValue('');
       component.onSubmit();
-      expect(spy).toHaveBeenCalled(); 
+      expect(spy).not.toHaveBeenCalled(); 
     });
 
-    it('should call accountService.register in add mode', () => {
+    it('should call accountService.register in add mode', fakeAsync(() => {
       component.form.setValue({
         firstName: 'Alice',
         lastName: 'Doe',
@@ -110,8 +112,9 @@ describe('AddEditComponent', () => {
       });
 
       component.onSubmit();
-      expect(mockAccountService.register).not.toHaveBeenCalled(); 
-    });
+      tick();
+      expect(mockAccountService.register).toHaveBeenCalled(); 
+    }));
 
     it('should call accountService.update in edit mode', () => {
       mockActivatedRoute.snapshot.params = { id: '42' };
@@ -138,18 +141,19 @@ describe('AddEditComponent', () => {
       expect(mockRouter.navigateByUrl).toHaveBeenCalledWith('/users');
     });
 
-    it('should show alert on API error', () => {
+    it('should show alert on API error', fakeAsync(() => {
       jest.spyOn(mockAccountService, 'register').mockReturnValue(throwError(() => 'Error!'));
 
       component.form.patchValue({
         firstName: 'Bad',
         lastName: 'Data',
         username: 'baddata',
-        password: 'short'
+        password: 'password123'
       });
 
       component.onSubmit();
-      expect(mockAlertService.error).not.toHaveBeenCalled(); 
-    });
+      tick();
+      expect(mockAlertService.error).toHaveBeenCalled(); 
+    }));
   });
 });
