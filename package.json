@@ -1,4 +1,6 @@
   "dependencies": {
+"dependencies": {
+    "@angular/core": "^17.3.12",
     "@angular/animations": "^17.3.12",
     "@angular/common": "^17.3.12",
     "@angular/compiler": "^17.3.12",
