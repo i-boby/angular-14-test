@@ -56,7 +56,7 @@ describe('AccountService', () => {
             });
 
             const req = httpMock.expectOne(`${environment.apiUrl}/users/authenticate`);
-            expect(req.request.method).toBe('PUT');
+            expect(req.request.method).toBe('POST');
             req.flush(loginResponse);
 
             const stored = JSON.parse(localStorage.getItem('user') || '{}');
@@ -90,7 +90,7 @@ describe('AccountService', () => {
             service.register(newUser).subscribe();
             const req = httpMock.expectOne(`${environment.apiUrl}/users/register`);
 
-            expect(req.request.method).toBe('PUT');
+            expect(req.request.method).toBe('POST');
         });
     });
 
