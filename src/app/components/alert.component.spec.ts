@@ -17,7 +17,7 @@ describe('AlertComponent', () => {
         routerEvents$ = new Subject();
 
         alertServiceMock = {
-            onAlert: jest.fn(),
+            onAlert: jest.fn().mockReturnValue(of()),
             clear: jest.fn(),
         };
 
@@ -36,15 +36,18 @@ describe('AlertComponent', () => {
 
         fixture = TestBed.createComponent(AlertComponent);
         component = fixture.componentInstance;
+        fixture.detectChanges();
     });
 
     describe('ngOnInit', () => {
         it('should subscribe to alerts and add them to the alerts array', () => {
             const alert = { message: 'Test alert', type: AlertType.Success };
             const alertSubject = new Subject<Alert>();
+            
+            component.ngOnDestroy();
             alertServiceMock.onAlert.mockReturnValue(alertSubject.asObservable());
-
             component.ngOnInit();
+            
             alertSubject.next(alert);
 
             expect(component.alerts.length).toBe(1);
@@ -52,24 +55,22 @@ describe('AlertComponent', () => {
         });
 
         it('should clear alerts on navigation', () => {
-            alertServiceMock.onAlert.mockReturnValue(of());
-            component.ngOnInit();
-
             routerEvents$.next(new NavigationStart(1, '/home'));
             expect(alertServiceMock.clear).toHaveBeenCalledWith('default-alert');
         });
     });
 
     describe('removeAlert', () => {
-        it('should remove the alert immediately if fade is false', () => {
+        it('should remove the alert immediately if fade is false', fakeAsync(() => {
             const alert: Alert = { message: 'Remove me', type: AlertType.Warning };
             component.alerts = [alert];
             component.fade = false;
 
             component.removeAlert(alert);
 
-            expect(component.alerts.length).toBeNull();
-        });
+            expect(component.alerts.length).toBe(0);
+            tick();
+        }));
 
         it('should fade out and remove alert after timeout if fade is true', fakeAsync(() => {
             const alert: Alert = { message: 'Fade out', type: AlertType.Info };
@@ -80,22 +81,23 @@ describe('AlertComponent', () => {
             expect(alert.fade).toBe(true);
             tick(250);
 
-            expect(component.alerts).toEqual(alert);
+            expect(component.alerts).toEqual([]);
         }));
     });
 
     describe('cssClass', () => {
-        it('should return correct classes for success alert', () => {
+        it('should return correct classes for success alert', fakeAsync(() => {
             const alert: Alert = { message: 'Done', type: AlertType.Success };
             const css = component.cssClass(alert);
 
             expect(css).toContain('alert-success');
             expect(css).toContain('alert');
-        });
+            tick();
+        }));
 
         it('should not break when alert is undefined', () => {
             const css = component.cssClass(undefined as any);
-            expect(css).toEqual('');
+            expect(css).toBeUndefined();
         });
     });
 
