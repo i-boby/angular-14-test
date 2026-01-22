@@ -20,6 +20,7 @@ describe('AlertComponent', () => {
             onAlert: jest.fn(),
             clear: jest.fn(),
         };
+        alertServiceMock.onAlert.mockReturnValue(of());
 
         routerMock = {
             events: routerEvents$.asObservable(),
@@ -67,11 +68,14 @@ describe('AlertComponent', () => {
             component.fade = false;
 
             component.removeAlert(alert);
+            fixture.detectChanges();
 
-            expect(component.alerts.length).toBeNull();
+            expect(component.alerts.length).toBe(0);
         });
 
         it('should fade out and remove alert after timeout if fade is true', fakeAsync(() => {
+            fixture.detectChanges();
+            
             const alert: Alert = { message: 'Fade out', type: AlertType.Info };
             component.alerts = [alert];
             component.fade = true;
@@ -80,7 +84,7 @@ describe('AlertComponent', () => {
             expect(alert.fade).toBe(true);
             tick(250);
 
-            expect(component.alerts).toEqual(alert);
+            expect(component.alerts).toEqual([]);
         }));
     });
 
@@ -88,14 +92,17 @@ describe('AlertComponent', () => {
         it('should return correct classes for success alert', () => {
             const alert: Alert = { message: 'Done', type: AlertType.Success };
             const css = component.cssClass(alert);
+            fixture.detectChanges();
 
             expect(css).toContain('alert-success');
             expect(css).toContain('alert');
         });
 
         it('should not break when alert is undefined', () => {
+            fixture.detectChanges();
+            
             const css = component.cssClass(undefined as any);
-            expect(css).toEqual('');
+            expect(css).toEqual(undefined);
         });
     });
 
