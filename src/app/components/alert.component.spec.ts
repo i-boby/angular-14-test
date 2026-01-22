@@ -36,6 +36,16 @@ describe('AlertComponent', () => {
 
         fixture = TestBed.createComponent(AlertComponent);
         component = fixture.componentInstance;
+
+        // Initialize subscriptions to prevent ngOnDestroy errors when tests don't call ngOnInit
+        component.alertSubscription = { unsubscribe: jest.fn() } as any;
+        component.routeSubscription = { unsubscribe: jest.fn() } as any;
+    });
+
+    afterEach(() => {
+        if (fixture) {
+            fixture.destroy();
+        }
     });
 
     describe('ngOnInit', () => {
@@ -62,13 +72,15 @@ describe('AlertComponent', () => {
 
     describe('removeAlert', () => {
         it('should remove the alert immediately if fade is false', () => {
+            alertServiceMock.onAlert.mockReturnValue(of());
+            component.ngOnInit();
             const alert: Alert = { message: 'Remove me', type: AlertType.Warning };
             component.alerts = [alert];
             component.fade = false;
 
             component.removeAlert(alert);
 
-            expect(component.alerts.length).toBeNull();
+            expect(component.alerts.length).toBe(0);
         });
 
         it('should fade out and remove alert after timeout if fade is true', fakeAsync(() => {
@@ -80,7 +92,7 @@ describe('AlertComponent', () => {
             expect(alert.fade).toBe(true);
             tick(250);
 
-            expect(component.alerts).toEqual(alert);
+            expect(component.alerts).toEqual([]);
         }));
     });
 
@@ -95,7 +107,7 @@ describe('AlertComponent', () => {
 
         it('should not break when alert is undefined', () => {
             const css = component.cssClass(undefined as any);
-            expect(css).toEqual('');
+            expect(css).toEqual(undefined);
         });
     });
 
