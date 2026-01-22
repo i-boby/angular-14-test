@@ -1,0 +1,178 @@
+# E2E Test Analysis Report
+
+**Angular Upgrade:** 16.0.0 → 17.0.0
+
+**Version:** 17.0.0
+
+*This report contains detailed information about e2e test analysis, including applied fixes and remaining failures.*
+
+## Summary
+
+- **Test Analysis Iterations:** 0
+- **Max Retries:** 10
+
+## Remaining Test Failures
+
+✅ No remaining test failures.
+
+## Build Errors
+
+The following 14 build error(s) occurred during this version upgrade:
+
+### Dependency Resolution Error (7)
+
+#### 1. `package.json`
+**Line:** 1
+**Module:** `./dist/zone`
+**Phase:** Packages
+
+**Error Message:**
+```
+Missing dependency: ./dist/zone
+```
+
+---
+
+#### 2. `package.json`
+**Line:** 1
+**Module:** `./dist/zone`
+**Phase:** Packages
+
+**Error Message:**
+```
+Missing dependency: ./dist/zone
+```
+
+---
+
+#### 3. `package.json`
+**Line:** 1
+**Module:** `./dist/zone`
+**Phase:** Packages
+
+**Error Message:**
+```
+Missing dependency: ./dist/zone
+```
+
+---
+
+#### 4. `package.json`
+**Line:** 1
+**Module:** `./dist/zone`
+**Phase:** Packages
+
+**Error Message:**
+```
+Missing dependency: ./dist/zone
+```
+
+---
+
+#### 5. `package.json`
+**Line:** 1
+**Module:** `./dist/zone`
+**Phase:** Command
+
+**Error Message:**
+```
+Missing dependency: ./dist/zone
+```
+
+---
+
+#### 6. `package.json`
+**Line:** 1
+**Module:** `./dist/zone`
+**Phase:** Command
+
+**Error Message:**
+```
+Missing dependency: ./dist/zone
+```
+
+---
+
+#### 7. `package.json`
+**Line:** 1
+**Module:** `./dist/zone`
+**Phase:** Command
+
+**Error Message:**
+```
+Missing dependency: ./dist/zone
+```
+
+---
+
+### Angular Build Error (7)
+
+#### 1. `unknown`
+**Phase:** Command
+
+**Error Message:**
+```
+found: You seem to not be depending on "@angular/core". This is an error.
+```
+
+---
+
+#### 2. `unknown`
+**Phase:** Command
+
+**Error Message:**
+```
+found: You seem to not be depending on "@angular/core". This is an error.
+```
+
+---
+
+#### 3. `unknown`
+**Phase:** Command
+
+**Error Message:**
+```
+found: You seem to not be depending on "@angular/core". This is an error.
+```
+
+---
+
+#### 4. `unknown`
+**Phase:** Command
+
+**Error Message:**
+```
+found: You seem to not be depending on "@angular/core". This is an error.
+```
+
+---
+
+#### 5. `unknown`
+**Phase:** Command
+
+**Error Message:**
+```
+found: You seem to not be depending on "@angular/core". This is an error.
+```
+
+---
+
+#### 6. `unknown`
+**Phase:** Command
+
+**Error Message:**
+```
+found: You seem to not be depending on "@angular/core". This is an error.
+```
+
+---
+
+#### 7. `unknown`
+**Phase:** Command
+
+**Error Message:**
+```
+found: You seem to not be depending on "@angular/core". This is an error.
+```
+
+---
