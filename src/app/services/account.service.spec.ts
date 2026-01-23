@@ -29,10 +29,10 @@ describe('AccountService', () => {
                 { provide: Router, useValue: routerMock }
             ]
         });
-    localStorage.setItem('user', JSON.stringify(mockUser));
+        localStorage.setItem('user', JSON.stringify(mockUser));
 
-    service = TestBed.inject(AccountService);
-    httpMock = TestBed.inject(HttpTestingController);
+        service = TestBed.inject(AccountService);
+        httpMock = TestBed.inject(HttpTestingController);
     });
 
     afterEach(() => {

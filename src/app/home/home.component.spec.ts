@@ -5,6 +5,8 @@ import { By } from '@angular/platform-browser';
 import { HomeComponent } from './home.component';
 import { AccountService } from '../services';
 import { User } from '../models';
+import { CommonModule } from '@angular/common';
+import { NO_ERRORS_SCHEMA } from '@angular/core';
 
 describe('HomeComponent', () => {
     let component: HomeComponent;
@@ -25,8 +27,9 @@ describe('HomeComponent', () => {
         };
 
         await TestBed.configureTestingModule({
-            imports: [RouterTestingModule],
             declarations: [HomeComponent],
+            imports: [CommonModule, RouterTestingModule],
+            schemas: [NO_ERRORS_SCHEMA],
             providers: [
                 { provide: AccountService, useValue: accountServiceMock }
             ]

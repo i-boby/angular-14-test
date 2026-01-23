@@ -4,6 +4,8 @@ import { ReactiveFormsModule, FormBuilder } from '@angular/forms';
 import { Router, ActivatedRoute } from '@angular/router';
 import { of, throwError } from 'rxjs';
 import { AccountService, AlertService } from '../services';
+import { CommonModule } from '@angular/common';
+import { NO_ERRORS_SCHEMA } from '@angular/core';
 
 describe('AddEditComponent', () => {
   let component: AddEditComponent;
@@ -28,10 +30,10 @@ describe('AddEditComponent', () => {
 
     mockRouter = { navigateByUrl: jest.fn() };
     mockActivatedRoute = { snapshot: { params: {} } };
-
-    await TestBed.configureTestingModule({
-      declarations: [AddEditComponent],
-      imports: [ReactiveFormsModule],
+        await TestBed.configureTestingModule({
+            declarations: [AddEditComponent],
+            imports: [CommonModule, ReactiveFormsModule],
+      schemas: [NO_ERRORS_SCHEMA],
       providers: [
         FormBuilder,
         { provide: AccountService, useValue: mockAccountService },

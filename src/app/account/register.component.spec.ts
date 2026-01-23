@@ -5,6 +5,9 @@ import { of, throwError } from 'rxjs';
 
 import { RegisterComponent } from './register.component';
 import { AccountService, AlertService } from '../services';
+import { CommonModule } from '@angular/common';
+import { NoopAnimationsModule } from '@angular/platform-browser/animations';
+import { RouterTestingModule } from '@angular/router/testing';
 
 class MockAccountService {
   register = jest.fn();
@@ -33,13 +36,11 @@ describe('RegisterComponent', () => {
     router = new MockRouter();
 
     await TestBed.configureTestingModule({
-      imports: [ReactiveFormsModule],
+      imports: [CommonModule, ReactiveFormsModule, NoopAnimationsModule, RouterTestingModule],
       declarations: [RegisterComponent],
       providers: [
         { provide: AccountService, useValue: accountService },
-        { provide: AlertService, useValue: alertService },
-        { provide: Router, useValue: router },
-        { provide: ActivatedRoute, useValue: { snapshot: { params: {} } } }
+        { provide: AlertService, useValue: alertService }
       ]
     }).compileComponents();
   });
