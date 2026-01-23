@@ -28,8 +28,8 @@ describe('LoginComponent', () => {
             declarations: [LoginComponent],
             providers: [
                 FormBuilder,
-                { provide: AccountService, useClass: MockAccountService },
-                { provide: AlertService, useClass: MockAlertService },
+                { provide: AccountService, useValue: new MockAccountService() },
+                { provide: AlertService, useValue: new MockAlertService() },
                 {
                     provide: ActivatedRoute,
                     useValue: { snapshot: { queryParams: {} } },
