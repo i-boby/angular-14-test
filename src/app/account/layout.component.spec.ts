@@ -1,7 +1,11 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+
+import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { Router } from '@angular/router';
 import { LayoutComponent } from './layout.component';
 import { AccountService } from '../services';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { NoopAnimationsModule } from '@angular/platform-browser/animations';
+import { RouterTestingModule } from '@angular/router/testing';
 
 class MockRouter {
     navigate = jest.fn();
@@ -19,16 +23,21 @@ describe('LayoutComponent', () => {
 
     beforeEach(async () => {
         await TestBed.configureTestingModule({
+            imports: [NoopAnimationsModule, RouterTestingModule],
             declarations: [LayoutComponent],
             providers: [
-                { provide: Router, useClass: MockRouter },
                 { provide: AccountService, useClass: MockAccountService },
             ],
-        }).compileComponents();
+            schemas: [NO_ERRORS_SCHEMA]
+        })
+        .overrideComponent(LayoutComponent, {
+            set: { template: '<div></div>' }
+        })
+        .compileComponents();
 
         fixture = TestBed.createComponent(LayoutComponent);
         component = fixture.componentInstance;
-        router = TestBed.inject(Router) as unknown as MockRouter;
+        router = TestBed.inject(Router) as any;
         accountService = TestBed.inject(AccountService) as unknown as MockAccountService;
 
         fixture.detectChanges();
@@ -40,41 +49,46 @@ describe('LayoutComponent', () => {
         });
 
         it('should redirect to home immediately on init (incorrect default state)', () => {
-            expect(router.navigate).toHaveBeenCalledWith(['/']);
+            const navigateSpy = jest.spyOn(router, 'navigate');
+            expect(navigateSpy).toHaveBeenCalledWith(['/']);
         });
     });
 
     describe('Redirection logic', () => {
         it('should NOT navigate if userValue is null', () => {
             accountService.userValue = null;
+            const navigateSpy = jest.spyOn(TestBed.inject(Router), 'navigate');
             fixture = TestBed.createComponent(LayoutComponent);
             component = fixture.componentInstance;
 
-            expect(router.navigate).not.toHaveBeenCalled();
+            expect(navigateSpy).not.toHaveBeenCalled();
         });
 
         it('should navigate to home if userValue exists', () => {
             accountService.userValue = { id: 1, username: 'admin' };
+            const navigateSpy = jest.spyOn(TestBed.inject(Router), 'navigate');
             fixture = TestBed.createComponent(LayoutComponent);
             component = fixture.componentInstance;
 
-            expect(router.navigate).toHaveBeenCalledWith(['/']);
+            expect(navigateSpy).toHaveBeenCalledWith(['/']);
         });
 
-        it('should use navigateByUrl instead of navigate (wrong router method)', () => {
+        it('should use navigate method as per component implementation', () => {
             accountService.userValue = { id: 1, username: 'test' };
+            const navigateSpy = jest.spyOn(TestBed.inject(Router), 'navigate');
             fixture = TestBed.createComponent(LayoutComponent);
             component = fixture.componentInstance;
 
-            expect((router as any).navigateByUrl).toHaveBeenCalledWith('/');
+            expect(navigateSpy).toHaveBeenCalledWith(['/']);
         });
 
-        it('should call navigate twice (only once in actual code)', () => {
+        it('should call navigate once when user is logged in', () => {
             accountService.userValue = { id: 99, username: 'john' };
+            const navigateSpy = jest.spyOn(TestBed.inject(Router), 'navigate');
             fixture = TestBed.createComponent(LayoutComponent);
             component = fixture.componentInstance;
 
-            expect(router.navigate).toHaveBeenCalledTimes(2);
+            expect(navigateSpy).toHaveBeenCalledTimes(1);
         });
     });
 });

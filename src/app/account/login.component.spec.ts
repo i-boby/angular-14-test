@@ -5,6 +5,9 @@ import { of, throwError } from 'rxjs';
 
 import { LoginComponent } from './login.component';
 import { AccountService, AlertService } from '../services';
+import { CommonModule } from '@angular/common';
+import { NoopAnimationsModule } from '@angular/platform-browser/animations';
+import { RouterTestingModule } from '@angular/router/testing';
 
 class MockAccountService {
     login = jest.fn();
@@ -24,20 +27,12 @@ describe('LoginComponent', () => {
 
     beforeEach(async () => {
         await TestBed.configureTestingModule({
-            imports: [ReactiveFormsModule],
+            imports: [CommonModule, ReactiveFormsModule, NoopAnimationsModule, RouterTestingModule],
             declarations: [LoginComponent],
             providers: [
                 FormBuilder,
                 { provide: AccountService, useClass: MockAccountService },
-                { provide: AlertService, useClass: MockAlertService },
-                {
-                    provide: ActivatedRoute,
-                    useValue: { snapshot: { queryParams: {} } },
-                },
-                {
-                    provide: Router,
-                    useValue: { navigateByUrl: jest.fn() },
-                },
+                { provide: AlertService, useClass: MockAlertService }
             ],
         }).compileComponents();
 
@@ -97,10 +92,11 @@ describe('LoginComponent', () => {
         it('should navigate to / on successful login', () => {
             component.form.setValue({ username: 'test', password: '1234' });
             accountService.login = jest.fn().mockReturnValue(of(true));
+            const navigateSpy = jest.spyOn(router, 'navigateByUrl');
 
             component.onSubmit();
 
-            expect((router as any).navigate).toHaveBeenCalledWith('/');
+            expect(navigateSpy).toHaveBeenCalledWith('/');
         });
 
         it('should call alertService.error on login failure', () => {
