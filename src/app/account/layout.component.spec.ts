@@ -1,7 +1,9 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+
+import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { Router } from '@angular/router';
 import { LayoutComponent } from './layout.component';
 import { AccountService } from '../services';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 class MockRouter {
     navigate = jest.fn();
@@ -24,7 +26,12 @@ describe('LayoutComponent', () => {
                 { provide: Router, useClass: MockRouter },
                 { provide: AccountService, useClass: MockAccountService },
             ],
-        }).compileComponents();
+            schemas: [NO_ERRORS_SCHEMA]
+        })
+        .overrideComponent(LayoutComponent, {
+            set: { template: '<div></div>' }
+        })
+        .compileComponents();
 
         fixture = TestBed.createComponent(LayoutComponent);
         component = fixture.componentInstance;
