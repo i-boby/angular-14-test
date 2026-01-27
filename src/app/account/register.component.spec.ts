@@ -1,22 +1,24 @@
+
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { ReactiveFormsModule } from '@angular/forms';
+import { ReactiveFormsModule, FormBuilder } from '@angular/forms';
 import { Router, ActivatedRoute } from '@angular/router';
 import { of, throwError } from 'rxjs';
 
 import { RegisterComponent } from './register.component';
-import { AccountService, AlertService } from '../services';
+import { AccountService } from '../services/account.service';
+import { AlertService } from '../services/alert.service';
 
 describe('RegisterComponent', () => {
   let component: RegisterComponent;
   let fixture: ComponentFixture<RegisterComponent>;
-  let accountServiceSpy: jasmine.SpyObj<AccountService>;
-  let alertServiceSpy: jasmine.SpyObj<AlertService>;
-  let routerSpy: jasmine.SpyObj<Router>;
+  let accountServiceSpy: any;
+  let alertServiceSpy: any;
+  let routerSpy: any;
 
   beforeEach(async () => {
-    accountServiceSpy = jasmine.createSpyObj('AccountService', ['register']);
-    alertServiceSpy = jasmine.createSpyObj('AlertService', ['clear', 'success', 'error']);
-    routerSpy = jasmine.createSpyObj('Router', ['navigate']);
+    accountServiceSpy = { register: jest.fn() };
+    alertServiceSpy = { clear: jest.fn(), success: jest.fn(), error: jest.fn() };
+    routerSpy = { navigate: jest.fn() };
 
     await TestBed.configureTestingModule({
       imports: [ReactiveFormsModule],
@@ -48,7 +50,7 @@ describe('RegisterComponent', () => {
 
   it('should mark form invalid if required fields missing', () => {
     component.onSubmit();
-    expect(component.form.invalid).toBeTrue();
+    expect(component.form.invalid).toBe(true);
   });
 
   it('should call register service when form is valid', () => {
@@ -58,11 +60,11 @@ describe('RegisterComponent', () => {
       username: 'jdoe',
       password: 'password123'
     });
-    accountServiceSpy.register.and.returnValue(of({}));
+    accountServiceSpy.register.mockReturnValue(of({}));
 
     component.onSubmit();
 
-    expect(accountServiceSpy.register).toHaveBeenCalledWith(jasmine.objectContaining({
+    expect(accountServiceSpy.register).toHaveBeenCalledWith(expect.objectContaining({
       firstName: 'John'
     }));
   });
@@ -74,7 +76,7 @@ describe('RegisterComponent', () => {
       username: 'janedoe',
       password: '123456'
     });
-    accountServiceSpy.register.and.returnValue(throwError(() => 'Server error'));
+    accountServiceSpy.register.mockReturnValue(throwError(() => 'Server error'));
 
     component.onSubmit();
 
