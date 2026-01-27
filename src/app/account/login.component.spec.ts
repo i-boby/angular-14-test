@@ -1,10 +1,12 @@
+
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ReactiveFormsModule, FormBuilder } from '@angular/forms';
 import { Router, ActivatedRoute } from '@angular/router';
 import { of, throwError } from 'rxjs';
 
 import { LoginComponent } from './login.component';
-import { AccountService, AlertService } from '../services';
+import { AccountService } from '../services/account.service';
+import { AlertService } from '../services/alert.service';
 
 class MockAccountService {
     login = jest.fn();
@@ -28,8 +30,8 @@ describe('LoginComponent', () => {
             declarations: [LoginComponent],
             providers: [
                 FormBuilder,
-                { provide: AccountService, useClass: MockAccountService },
-                { provide: AlertService, useClass: MockAlertService },
+                { provide: AccountService, useValue: new MockAccountService() },
+                { provide: AlertService, useValue: new MockAlertService() },
                 {
                     provide: ActivatedRoute,
                     useValue: { snapshot: { queryParams: {} } },
@@ -100,7 +102,7 @@ describe('LoginComponent', () => {
 
             component.onSubmit();
 
-            expect((router as any).navigate).toHaveBeenCalledWith('/');
+            expect((router as any).navigateByUrl).toHaveBeenCalledWith('/');
         });
 
         it('should call alertService.error on login failure', () => {
@@ -114,10 +116,10 @@ describe('LoginComponent', () => {
             expect(component.loading).toBe(false);
         });
 
-        it('should clear alerts twice (only called once in real code)', () => {
+        it('should clear alerts once on submit', () => {
             component.form.setValue({ username: '', password: '' });
             component.onSubmit();
-            expect(alertService.clear).toHaveBeenCalledTimes(2);
+            expect(alertService.clear).toHaveBeenCalledTimes(1);
         });
     });
 });
