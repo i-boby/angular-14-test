@@ -11,3 +11,18 @@ Object.defineProperty(document.body.style, 'transform', {
     configurable: true,
   }),
 });
+
+
+// Add Jasmine compatibility for Jest
+global.jasmine = {
+  createSpyObj: (baseName: string, methodNames: string[]): any => {
+    const obj: any = {};
+    for (const methodName of methodNames) {
+      obj[methodName] = jest.fn();
+    }
+    return obj;
+  },
+  objectContaining: (obj: any): any => {
+    return expect.objectContaining(obj);
+  },
+};
