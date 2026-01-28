@@ -2,7 +2,6 @@
 module.exports = {
   preset: 'jest-preset-angular',
   setupFilesAfterEnv: ['<rootDir>/setup-jest.ts'],
-  globalSetup: 'jest-preset-angular/global-setup',
   testEnvironment: 'jsdom',
 
   transform: {
@@ -16,9 +15,9 @@ module.exports = {
   },
 
   transformIgnorePatterns: [
-    'node_modules/(?!(@angular|rxjs|jest-preset-angular)/)',
+    'node_modules/(?!(@angular|rxjs|zone\\.js|jest-preset-angular)/)',
   ],
 
-  moduleFileExtensions: ['ts', 'js', 'html'],
+  moduleFileExtensions: ['ts', 'js', 'html', 'mjs'],
   testMatch: ['**/?(*.)+(spec).[jt]s?(x)'],
 };

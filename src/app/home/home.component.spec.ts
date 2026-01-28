@@ -1,10 +1,12 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { RouterTestingModule } from '@angular/router/testing';
+import { provideRouter } from '@angular/router';
 import { By } from '@angular/platform-browser';
 
 import { HomeComponent } from './home.component';
 import { AccountService } from '../services';
 import { User } from '../models';
+import { CommonModule } from '@angular/common';
+import { RouterTestingModule } from '@angular/router/testing';
 
 describe('HomeComponent', () => {
     let component: HomeComponent;
@@ -23,14 +25,7 @@ describe('HomeComponent', () => {
         accountServiceMock = {
             userValue: mockUser
         };
-
-        await TestBed.configureTestingModule({
-            imports: [RouterTestingModule],
-            declarations: [HomeComponent],
-            providers: [
-                { provide: AccountService, useValue: accountServiceMock }
-            ]
-        }).compileComponents();
+        await TestBed.configureTestingModule({ declarations: [HomeComponent], imports: [CommonModule, RouterTestingModule], providers: [ { provide: AccountService, useValue: accountServiceMock } ] }).compileComponents();
 
         fixture = TestBed.createComponent(HomeComponent);
         component = fixture.componentInstance;

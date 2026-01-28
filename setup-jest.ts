@@ -1,5 +1,4 @@
-import 'zone.js';
-import 'zone.js/testing';
+// Import required for jest-preset-angular v14+
 import 'jest-preset-angular/setup-jest';
 
 // Optional: silence Angular test env warnings

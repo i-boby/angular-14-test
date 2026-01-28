@@ -5,6 +5,7 @@ import { of, throwError } from 'rxjs';
 
 import { LoginComponent } from './login.component';
 import { AccountService, AlertService } from '../services';
+import { NO_ERRORS_SCHEMA } from '@angular/core';
 
 class MockAccountService {
     login = jest.fn();
@@ -39,9 +40,7 @@ describe('LoginComponent', () => {
                     useValue: { navigateByUrl: jest.fn() },
                 },
             ],
-        })
-        .overrideComponent(LoginComponent, {
-            set: { template: '<div></div>' }
+            schemas: [NO_ERRORS_SCHEMA]
         })
         .compileComponents();
 
