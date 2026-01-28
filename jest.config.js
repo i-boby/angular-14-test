@@ -6,18 +6,18 @@ module.exports = {
 
   transform: {
     '^.+\\.(ts|js|html)$': [
-      'ts-jest',
+      'jest-preset-angular',
       {
         tsconfig: 'tsconfig.spec.json',
-        isolatedModules: true,
+        stringifyContentPathRegex: '\\.html$',
       },
     ],
   },
 
   transformIgnorePatterns: [
-    'node_modules/(?!(@angular|rxjs|jest-preset-angular)/)',
+    'node_modules/(?!(@angular|rxjs|zone\\.js|jest-preset-angular)/)',
   ],
 
-  moduleFileExtensions: ['ts', 'js', 'html'],
+  moduleFileExtensions: ['ts', 'js', 'html', 'mjs'],
   testMatch: ['**/?(*.)+(spec).[jt]s?(x)'],
 };
