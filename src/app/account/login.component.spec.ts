@@ -5,6 +5,7 @@ import { of, throwError } from 'rxjs';
 
 import { LoginComponent } from './login.component';
 import { AccountService, AlertService } from '../services';
+import { CommonModule } from '@angular/common';
 
 class MockAccountService {
     login = jest.fn();
@@ -24,10 +25,9 @@ describe('LoginComponent', () => {
 
     beforeEach(async () => {
         await TestBed.configureTestingModule({
-            imports: [ReactiveFormsModule],
+            imports: [ReactiveFormsModule, CommonModule],
             declarations: [LoginComponent],
             providers: [
-                FormBuilder,
                 { provide: AccountService, useClass: MockAccountService },
                 { provide: AlertService, useClass: MockAlertService },
                 {

@@ -76,7 +76,6 @@ describe('AlertComponent', () => {
 
         it('should fade out and remove alert after timeout if fade is true', fakeAsync(() => {
             alertServiceMock.onAlert.mockReturnValue(of());
-            component.ngOnInit();
             
             const alert: Alert = { message: 'Fade out', type: AlertType.Info };
             component.alerts = [alert];

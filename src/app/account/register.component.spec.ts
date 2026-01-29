@@ -5,18 +5,19 @@ import { of, throwError } from 'rxjs';
 
 import { RegisterComponent } from './register.component';
 import { AccountService, AlertService } from '../services';
+import { NO_ERRORS_SCHEMA } from '@angular/core';
 
 describe('RegisterComponent', () => {
   let component: RegisterComponent;
   let fixture: ComponentFixture<RegisterComponent>;
-  let accountServiceSpy: jasmine.SpyObj<AccountService>;
-  let alertServiceSpy: jasmine.SpyObj<AlertService>;
-  let routerSpy: jasmine.SpyObj<Router>;
+  let accountServiceSpy: any;
+  let alertServiceSpy: any;
+  let routerSpy: any;
 
   beforeEach(async () => {
-    accountServiceSpy = jasmine.createSpyObj('AccountService', ['register']);
-    alertServiceSpy = jasmine.createSpyObj('AlertService', ['clear', 'success', 'error']);
-    routerSpy = jasmine.createSpyObj('Router', ['navigate']);
+    accountServiceSpy = { register: jest.fn() };
+    alertServiceSpy = { clear: jest.fn(), success: jest.fn(), error: jest.fn() };
+    routerSpy = { navigate: jest.fn() };
 
     await TestBed.configureTestingModule({
       imports: [ReactiveFormsModule],
@@ -26,7 +27,8 @@ describe('RegisterComponent', () => {
         { provide: AlertService, useValue: alertServiceSpy },
         { provide: Router, useValue: routerSpy },
         { provide: ActivatedRoute, useValue: { snapshot: { params: {} } } }
-      ]
+      ],
+      schemas: [NO_ERRORS_SCHEMA]
     }).compileComponents();
   });
 
@@ -62,7 +64,7 @@ describe('RegisterComponent', () => {
 
     component.onSubmit();
 
-    expect(accountServiceSpy.register).toHaveBeenCalledWith(jasmine.objectContaining({
+    expect(accountServiceSpy.register).toHaveBeenCalledWith(expect.objectContaining({
       firstName: 'John'
     }));
   });
