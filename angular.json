@@ -96,7 +96,7 @@
       }
     }
   },
-  "defaultProject": "demo",
+   "demo",
   "cli": {
     "analytics": "6f987acc-78ab-403b-8859-6ac9bea7ab01"
   }
