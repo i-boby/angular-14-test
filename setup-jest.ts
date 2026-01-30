@@ -1,5 +1,16 @@
 import 'jest-preset-angular/setup-jest';
 
+// Jasmine compatibility layer for tests written with Jasmine APIs
+global.jasmine = {
+  createSpyObj: (baseName: string, methodNames: string[]) => {
+    const obj: any = {};
+    methodNames.forEach(name => {
+      obj[name] = jest.fn();
+    });
+    return obj;
+  }
+};
+
 // Optional: silence Angular test env warnings
 Object.defineProperty(window, 'CSS', { value: null });
 Object.defineProperty(document, 'doctype', {
