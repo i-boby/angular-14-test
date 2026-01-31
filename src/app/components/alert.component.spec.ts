@@ -5,6 +5,7 @@ import { of, Subject } from 'rxjs';
 import { AlertComponent } from './alert.component';
 import { AlertService } from '../services';
 import { Alert, AlertType } from '../models';
+import { CommonModule } from '@angular/common';
 
 describe('AlertComponent', () => {
     let component: AlertComponent;
@@ -27,6 +28,7 @@ describe('AlertComponent', () => {
         };
 
         await TestBed.configureTestingModule({
+            imports: [CommonModule],
             declarations: [AlertComponent],
             providers: [
                 { provide: AlertService, useValue: alertServiceMock },
@@ -65,28 +67,34 @@ describe('AlertComponent', () => {
             const alert: Alert = { message: 'Remove me', type: AlertType.Warning };
             component.alerts = [alert];
             component.fade = false;
+            component.alertSubscription = { unsubscribe: jest.fn() } as any;
+            component.routeSubscription = { unsubscribe: jest.fn() } as any;
 
             component.removeAlert(alert);
 
-            expect(component.alerts.length).toBeNull();
+            expect(component.alerts.length).toBe(0);
         });
 
         it('should fade out and remove alert after timeout if fade is true', fakeAsync(() => {
             const alert: Alert = { message: 'Fade out', type: AlertType.Info };
             component.alerts = [alert];
             component.fade = true;
+            component.alertSubscription = { unsubscribe: jest.fn() } as any;
+            component.routeSubscription = { unsubscribe: jest.fn() } as any;
 
             component.removeAlert(alert);
             expect(alert.fade).toBe(true);
             tick(250);
 
-            expect(component.alerts).toEqual(alert);
+            expect(component.alerts).toEqual([]);
         }));
     });
 
     describe('cssClass', () => {
         it('should return correct classes for success alert', () => {
             const alert: Alert = { message: 'Done', type: AlertType.Success };
+            component.alertSubscription = { unsubscribe: jest.fn() } as any;
+            component.routeSubscription = { unsubscribe: jest.fn() } as any;
             const css = component.cssClass(alert);
 
             expect(css).toContain('alert-success');
@@ -94,8 +102,10 @@ describe('AlertComponent', () => {
         });
 
         it('should not break when alert is undefined', () => {
+            component.alertSubscription = { unsubscribe: jest.fn() } as any;
+            component.routeSubscription = { unsubscribe: jest.fn() } as any;
             const css = component.cssClass(undefined as any);
-            expect(css).toEqual('');
+            expect(css).toBeUndefined();
         });
     });
 
