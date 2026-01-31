@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { RouterTestingModule } from '@angular/router/testing';
 import { By } from '@angular/platform-browser';
+import { provideRouter } from '@angular/router';
 
 import { HomeComponent } from './home.component';
 import { AccountService } from '../services';
@@ -25,10 +25,10 @@ describe('HomeComponent', () => {
         };
 
         await TestBed.configureTestingModule({
-            imports: [RouterTestingModule],
             declarations: [HomeComponent],
             providers: [
-                { provide: AccountService, useValue: accountServiceMock }
+                { provide: AccountService, useValue: accountServiceMock },
+                provideRouter([])
             ]
         }).compileComponents();
 
@@ -74,8 +74,18 @@ describe('HomeComponent', () => {
     });
 
     describe('Edge behavior', () => {
-        it('should handle case when AccountService returns null user', () => {
+        it('should handle case when AccountService returns null user', async () => {
+            TestBed.resetTestingModule();
             accountServiceMock.userValue = null;
+
+            await TestBed.configureTestingModule({
+                declarations: [HomeComponent],
+                providers: [
+                    { provide: AccountService, useValue: accountServiceMock },
+                    provideRouter([])
+                ]
+            }).compileComponents();
+
             fixture = TestBed.createComponent(HomeComponent);
             component = fixture.componentInstance;
             fixture.detectChanges();
@@ -89,7 +99,7 @@ describe('HomeComponent', () => {
     describe('Change detection', () => {
         it('should update view if user data changes after initialization', () => {
             fixture.detectChanges();
-            accountServiceMock.userValue.firstName = 'Jane';
+            component.user = { ...mockUser, firstName: 'Jane' };
             fixture.detectChanges();
 
             const heading = fixture.debugElement.query(By.css('h1')).nativeElement;

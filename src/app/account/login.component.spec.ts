@@ -27,7 +27,6 @@ describe('LoginComponent', () => {
             imports: [ReactiveFormsModule],
             declarations: [LoginComponent],
             providers: [
-                FormBuilder,
                 { provide: AccountService, useClass: MockAccountService },
                 { provide: AlertService, useClass: MockAlertService },
                 {

@@ -5,6 +5,7 @@ import { of, throwError } from 'rxjs';
 
 import { RegisterComponent } from './register.component';
 import { AccountService, AlertService } from '../services';
+import { CommonModule } from '@angular/common';
 
 describe('RegisterComponent', () => {
   let component: RegisterComponent;

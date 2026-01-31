@@ -26,17 +26,16 @@ describe('AddEditComponent', () => {
       clear: jest.fn()
     };
 
-    mockRouter = { navigateByUrl: jest.fn() };
+    mockRouter = { navigateByUrl: jest.fn().mockReturnValue(Promise.resolve(true)) };
     mockActivatedRoute = { snapshot: { params: {} } };
 
     await TestBed.configureTestingModule({
       declarations: [AddEditComponent],
       imports: [ReactiveFormsModule],
       providers: [
-        FormBuilder,
+        { provide: Router, useValue: mockRouter },
         { provide: AccountService, useValue: mockAccountService },
         { provide: AlertService, useValue: mockAlertService },
-        { provide: Router, useValue: mockRouter },
         { provide: ActivatedRoute, useValue: mockActivatedRoute }
       ]
     }).compileComponents();

@@ -5,6 +5,7 @@ import { of, Subject } from 'rxjs';
 import { AlertComponent } from './alert.component';
 import { AlertService } from '../services';
 import { Alert, AlertType } from '../models';
+import { CommonModule } from '@angular/common';
 
 describe('AlertComponent', () => {
     let component: AlertComponent;
@@ -27,6 +28,7 @@ describe('AlertComponent', () => {
         };
 
         await TestBed.configureTestingModule({
+            imports: [CommonModule],
             declarations: [AlertComponent],
             providers: [
                 { provide: AlertService, useValue: alertServiceMock },
