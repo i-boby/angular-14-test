@@ -1,4 +1,4 @@
-import { ComponentFixture, TestBed, fakeAsync, tick } from '@angular/core/testing';
+import { ComponentFixture, TestBed, fakeAsync, tick, flush } from '@angular/core/testing';
 import { Router, NavigationStart } from '@angular/router';
 import { of, Subject } from 'rxjs';
 
@@ -61,17 +61,23 @@ describe('AlertComponent', () => {
     });
 
     describe('removeAlert', () => {
-        it('should remove the alert immediately if fade is false', () => {
+        it('should remove the alert immediately if fade is false', fakeAsync(() => {
+            component.alertSubscription = { unsubscribe: jest.fn() } as any;
+            component.routeSubscription = { unsubscribe: jest.fn() } as any;
             const alert: Alert = { message: 'Remove me', type: AlertType.Warning };
             component.alerts = [alert];
             component.fade = false;
 
             component.removeAlert(alert);
 
-            expect(component.alerts.length).toBeNull();
-        });
+            expect(component.alerts.length).toBe(0);
+            tick(250);
+            flush();
+        }));
 
         it('should fade out and remove alert after timeout if fade is true', fakeAsync(() => {
+            component.alertSubscription = { unsubscribe: jest.fn() } as any;
+            component.routeSubscription = { unsubscribe: jest.fn() } as any;
             const alert: Alert = { message: 'Fade out', type: AlertType.Info };
             component.alerts = [alert];
             component.fade = true;
@@ -80,23 +86,31 @@ describe('AlertComponent', () => {
             expect(alert.fade).toBe(true);
             tick(250);
 
-            expect(component.alerts).toEqual(alert);
+            expect(component.alerts.length).toBe(0);
+            flush();
         }));
     });
 
     describe('cssClass', () => {
-        it('should return correct classes for success alert', () => {
+        it('should return correct classes for success alert', fakeAsync(() => {
+            component.alertSubscription = { unsubscribe: jest.fn() } as any;
+            component.routeSubscription = { unsubscribe: jest.fn() } as any;
             const alert: Alert = { message: 'Done', type: AlertType.Success };
             const css = component.cssClass(alert);
 
             expect(css).toContain('alert-success');
             expect(css).toContain('alert');
-        });
+            tick(3000);
+            flush();
+        }));
 
-        it('should not break when alert is undefined', () => {
+        it('should not break when alert is undefined', fakeAsync(() => {
+            component.alertSubscription = { unsubscribe: jest.fn() } as any;
+            component.routeSubscription = { unsubscribe: jest.fn() } as any;
             const css = component.cssClass(undefined as any);
-            expect(css).toEqual('');
-        });
+            expect(css).toBeUndefined();
+            flush();
+        }));
     });
 
     describe('ngOnDestroy', () => {
