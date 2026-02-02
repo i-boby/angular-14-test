@@ -56,7 +56,7 @@ describe('AccountService', () => {
             });
 
             const req = httpMock.expectOne(`${environment.apiUrl}/users/authenticate`);
-            expect(req.request.method).toBe('PUT');
+            expect(req.request.method).toBe('POST');
             req.flush(loginResponse);
 
             const stored = JSON.parse(localStorage.getItem('user') || '{}');
@@ -76,7 +76,7 @@ describe('AccountService', () => {
         it('should clear user from localStorage and navigate to login', () => {
             service.logout();
 
-            expect(service.userValue).toEqual(mockUser);
+            expect(service.userValue).toBeNull();
 
             expect(localStorage.getItem('user')).toBeNull();
             expect(routerMock.navigate).toHaveBeenCalledWith(['/account/login']);
@@ -90,7 +90,7 @@ describe('AccountService', () => {
             service.register(newUser).subscribe();
             const req = httpMock.expectOne(`${environment.apiUrl}/users/register`);
 
-            expect(req.request.method).toBe('PUT');
+            expect(req.request.method).toBe('POST');
         });
     });
 
@@ -116,7 +116,8 @@ describe('AccountService', () => {
             const req = httpMock.expectOne(`${environment.apiUrl}/users/999`);
             req.flush({});
 
-            expect(service.userValue).toEqual(mockUser);
+            expect(service.userValue?.id).toBe('101');
+            expect(service.userValue?.lastName).toBe('Bharadwaj');
         });
     });
 
