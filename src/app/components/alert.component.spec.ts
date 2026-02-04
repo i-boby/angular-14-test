@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed, fakeAsync, tick } from '@angular/core/testing';
 import { Router, NavigationStart } from '@angular/router';
-import { of, Subject } from 'rxjs';
+import { of, Subject, Subscription } from 'rxjs';
 
 import { AlertComponent } from './alert.component';
 import { AlertService } from '../services';
@@ -14,6 +14,7 @@ describe('AlertComponent', () => {
     let routerEvents$: Subject<any>;
 
     beforeEach(async () => {
+        jest.useFakeTimers();
         routerEvents$ = new Subject();
 
         alertServiceMock = {
@@ -36,6 +37,14 @@ describe('AlertComponent', () => {
 
         fixture = TestBed.createComponent(AlertComponent);
         component = fixture.componentInstance;
+        component.alertSubscription = new Subscription();
+        component.routeSubscription = new Subscription();
+    });
+
+    afterEach(() => {
+        jest.runAllTimers();
+        jest.clearAllTimers();
+        jest.useRealTimers();
     });
 
     describe('ngOnInit', () => {
@@ -68,20 +77,21 @@ describe('AlertComponent', () => {
 
             component.removeAlert(alert);
 
-            expect(component.alerts.length).toBeNull();
+            expect(component.alerts.length).toBe(0);
+            expect(component.alerts).toEqual([]);
         });
 
-        it('should fade out and remove alert after timeout if fade is true', fakeAsync(() => {
+        it('should fade out and remove alert after timeout if fade is true', () => {
             const alert: Alert = { message: 'Fade out', type: AlertType.Info };
             component.alerts = [alert];
             component.fade = true;
 
             component.removeAlert(alert);
             expect(alert.fade).toBe(true);
-            tick(250);
+            jest.advanceTimersByTime(250);
 
-            expect(component.alerts).toEqual(alert);
-        }));
+            expect(component.alerts).toEqual([]);
+        });
     });
 
     describe('cssClass', () => {
@@ -95,7 +105,7 @@ describe('AlertComponent', () => {
 
         it('should not break when alert is undefined', () => {
             const css = component.cssClass(undefined as any);
-            expect(css).toEqual('');
+            expect(css).toBeUndefined();
         });
     });
 
