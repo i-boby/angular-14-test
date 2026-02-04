@@ -2,6 +2,9 @@
   "name": "angular",
   "version": "0.0.0",
   "private": true,
+  "dependencies": {
+    "zone.js": "~0.14.0"
+  },
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
@@ -13,6 +16,7 @@
     "e2e": "ng e2e"
   },
   "dependencies": {
+    "zone.js": "~0.15.0",
     "zone.js": "~0.14.0",
     "zone.js": "~0.14.0",
     "@angular/animations": "^18.2.14",
