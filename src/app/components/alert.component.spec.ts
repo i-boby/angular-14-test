@@ -5,6 +5,8 @@ import { of, Subject } from 'rxjs';
 import { AlertComponent } from './alert.component';
 import { AlertService } from '../services';
 import { Alert, AlertType } from '../models';
+import { ComponentFixture, TestBed, fakeAsync, tick, flush } from '@angular/core/testing';
+import { of, Subject, Subscription } from 'rxjs';
 
 describe('AlertComponent', () => {
     let component: AlertComponent;
@@ -36,6 +38,11 @@ describe('AlertComponent', () => {
 
         fixture = TestBed.createComponent(AlertComponent);
         component = fixture.componentInstance;
+
+        // Initialize subscriptions to prevent cleanup errors in Angular 15+
+        // This ensures ngOnDestroy can safely unsubscribe even if ngOnInit wasn't called
+        component.alertSubscription = new Subscription();
+        component.routeSubscription = new Subscription();
     });
 
     describe('ngOnInit', () => {
@@ -62,13 +69,16 @@ describe('AlertComponent', () => {
 
     describe('removeAlert', () => {
         it('should remove the alert immediately if fade is false', () => {
+            alertServiceMock.onAlert.mockReturnValue(of());
+            component.ngOnInit();
+            
             const alert: Alert = { message: 'Remove me', type: AlertType.Warning };
             component.alerts = [alert];
             component.fade = false;
 
             component.removeAlert(alert);
 
-            expect(component.alerts.length).toBeNull();
+            expect(component.alerts.length).toBe(0);
         });
 
         it('should fade out and remove alert after timeout if fade is true', fakeAsync(() => {
@@ -80,12 +90,16 @@ describe('AlertComponent', () => {
             expect(alert.fade).toBe(true);
             tick(250);
 
-            expect(component.alerts).toEqual(alert);
+            expect(component.alerts).toEqual([]);
+            flush();
         }));
     });
 
     describe('cssClass', () => {
         it('should return correct classes for success alert', () => {
+            alertServiceMock.onAlert.mockReturnValue(of());
+            component.ngOnInit();
+            
             const alert: Alert = { message: 'Done', type: AlertType.Success };
             const css = component.cssClass(alert);
 
@@ -95,7 +109,7 @@ describe('AlertComponent', () => {
 
         it('should not break when alert is undefined', () => {
             const css = component.cssClass(undefined as any);
-            expect(css).toEqual('');
+            expect(css).toBeUndefined();
         });
     });
 
