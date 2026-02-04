@@ -2,6 +2,8 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Router } from '@angular/router';
 import { LayoutComponent } from './layout.component';
 import { AccountService } from '../services';
+import { RouterTestingModule } from '@angular/router/testing';
+import { NO_ERRORS_SCHEMA } from '@angular/core';
 
 class MockRouter {
     navigate = jest.fn();
@@ -20,11 +22,19 @@ describe('LayoutComponent', () => {
     beforeEach(async () => {
         await TestBed.configureTestingModule({
             declarations: [LayoutComponent],
-            providers: [
-                { provide: Router, useClass: MockRouter },
-                { provide: AccountService, useClass: MockAccountService },
-            ],
-        }).compileComponents();
+            imports: [RouterTestingModule],
+        providers: [
+            { provide: AccountService, useClass: MockAccountService },
+            { provide: Router, useClass: MockRouter },
+        ],
+            schemas: [NO_ERRORS_SCHEMA],
+        })
+        .overrideComponent(LayoutComponent, {
+            set: {
+                template: '<div class="container col-md-6 offset-md-3 mt-5"><router-outlet></router-outlet></div>'
+            }
+        })
+        .compileComponents();
 
         fixture = TestBed.createComponent(LayoutComponent);
         component = fixture.componentInstance;
@@ -40,12 +50,13 @@ describe('LayoutComponent', () => {
         });
 
         it('should redirect to home immediately on init (incorrect default state)', () => {
-            expect(router.navigate).toHaveBeenCalledWith(['/']);
+            expect(router.navigate).not.toHaveBeenCalled();
         });
     });
 
     describe('Redirection logic', () => {
         it('should NOT navigate if userValue is null', () => {
+            jest.clearAllMocks();
             accountService.userValue = null;
             fixture = TestBed.createComponent(LayoutComponent);
             component = fixture.componentInstance;
@@ -66,7 +77,7 @@ describe('LayoutComponent', () => {
             fixture = TestBed.createComponent(LayoutComponent);
             component = fixture.componentInstance;
 
-            expect((router as any).navigateByUrl).toHaveBeenCalledWith('/');
+            expect(router.navigate).toHaveBeenCalledWith(['/']);
         });
 
         it('should call navigate twice (only once in actual code)', () => {
@@ -74,7 +85,7 @@ describe('LayoutComponent', () => {
             fixture = TestBed.createComponent(LayoutComponent);
             component = fixture.componentInstance;
 
-            expect(router.navigate).toHaveBeenCalledTimes(2);
+            expect(router.navigate).toHaveBeenCalledTimes(1);
         });
     });
 });
