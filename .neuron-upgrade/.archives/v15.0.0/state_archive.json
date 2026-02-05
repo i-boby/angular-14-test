@@ -1,0 +1,1331 @@
+{
+  "version": "15.0.0",
+  "source_version": "14.0.0",
+  "upgrade_log": [
+    {
+      "timestamp": 1770319250.0648916,
+      "action": "create_upgrade_branch",
+      "version": "15.0.0",
+      "branch_name": "angular-upgrade-14-to-18-20260205192049",
+      "base_branch": "main",
+      "base_branch_ref": "main",
+      "status": "success"
+    },
+    {
+      "timestamp": 1770319250.0649064,
+      "action": "initialize",
+      "version": "15.0.0",
+      "message": "Agent initialized for Angular 14 -> 18",
+      "intermediate_versions": [
+        "15.0.0",
+        "16.0.0",
+        "17.0.0",
+        "18.0.0"
+      ],
+      "branch_name": "angular-upgrade-14-to-18-20260205192049",
+      "status": "success"
+    },
+    {
+      "timestamp": 1770319361.4761345,
+      "action": "run_dependency_analysis",
+      "version": "15.0.0",
+      "packages_analyzed": 25,
+      "skipped_packages": 0,
+      "status": "success"
+    },
+    {
+      "timestamp": 1770319427.1355238,
+      "action": "generate_current_version_playbook",
+      "version": "15.0.0",
+      "source_version": "14.0.0",
+      "package_upgrade_step_count": 25,
+      "command_count": 2,
+      "deprecation_count": 2,
+      "packages_count": 25,
+      "status": "success"
+    },
+    {
+      "timestamp": 1770319427.1419182,
+      "action": "prepare_package_upgrades",
+      "version": "15.0.0",
+      "node_modules_removed": true,
+      "lock_file_removed": true,
+      "status": "success"
+    },
+    {
+      "timestamp": 1770319448.6913276,
+      "action": "execute_package_npm_install",
+      "version": "15.0.0",
+      "package": "@angular-devkit/build-angular",
+      "command": "npm install @angular-devkit/build-angular@15.2.11 --force",
+      "success": true,
+      "optional": false
+    },
+    {
+      "timestamp": 1770319449.4802263,
+      "action": "generate_package_fixes",
+      "version": "15.0.0",
+      "package": "@angular-devkit/build-angular",
+      "fixes_generated": 0,
+      "success": true
+    },
+    {
+      "timestamp": 1770319449.4802802,
+      "action": "apply_package_fixes",
+      "version": "15.0.0",
+      "package": "@angular-devkit/build-angular",
+      "status": "completed"
+    },
+    {
+      "timestamp": 1770319453.0127535,
+      "action": "execute_package_npm_install",
+      "version": "15.0.0",
+      "package": "@angular/animations",
+      "command": "npm install @angular/animations@15.2.10 --force",
+      "success": true,
+      "optional": false
+    },
+    {
+      "timestamp": 1770319453.0128717,
+      "action": "generate_package_fixes",
+      "version": "15.0.0",
+      "package": "@angular/animations",
+      "fixes_generated": 0,
+      "success": true,
+      "skipped": true,
+      "reason": "no breaking changes"
+    },
+    {
+      "timestamp": 1770319453.0128808,
+      "action": "apply_package_fixes",
+      "version": "15.0.0",
+      "package": "@angular/animations",
+      "status": "completed"
+    },
+    {
+      "timestamp": 1770319457.0644124,
+      "action": "execute_package_npm_install",
+      "version": "15.0.0",
+      "package": "@angular/cli",
+      "command": "npm install @angular/cli@15.2.11 --force",
+      "success": true,
+      "optional": false
+    },
+    {
+      "timestamp": 1770319457.9850183,
+      "action": "generate_package_fixes",
+      "version": "15.0.0",
+      "package": "@angular/cli",
+      "fixes_generated": 0,
+      "success": true
+    },
+    {
+      "timestamp": 1770319457.985062,
+      "action": "apply_package_fixes",
+      "version": "15.0.0",
+      "package": "@angular/cli",
+      "status": "completed"
+    },
+    {
+      "timestamp": 1770319461.2079468,
+      "action": "execute_package_npm_install",
+      "version": "15.0.0",
+      "package": "@angular/common",
+      "command": "npm install @angular/common@15.2.10 --force",
+      "success": true,
+      "optional": false
+    },
+    {
+      "timestamp": 1770319461.20812,
+      "action": "generate_package_fixes",
+      "version": "15.0.0",
+      "package": "@angular/common",
+      "fixes_generated": 0,
+      "success": true,
+      "skipped": true,
+      "reason": "no breaking changes"
+    },
+    {
+      "timestamp": 1770319461.2081237,
+      "action": "apply_package_fixes",
+      "version": "15.0.0",
+      "package": "@angular/common",
+      "status": "completed"
+    },
+    {
+      "timestamp": 1770319463.794112,
+      "action": "execute_package_npm_install",
+      "version": "15.0.0",
+      "package": "@angular/compiler",
+      "command": "npm install @angular/compiler@15.2.10 --force",
+      "success": true,
+      "optional": false
+    },
+    {
+      "timestamp": 1770319463.7941313,
+      "action": "generate_package_fixes",
+      "version": "15.0.0",
+      "package": "@angular/compiler",
+      "fixes_generated": 0,
+      "success": true,
+      "skipped": true,
+      "reason": "no breaking changes"
+    },
+    {
+      "timestamp": 1770319463.7941465,
+      "action": "apply_package_fixes",
+      "version": "15.0.0",
+      "package": "@angular/compiler",
+      "status": "completed"
+    },
+    {
+      "timestamp": 1770319466.9315479,
+      "action": "execute_package_npm_install",
+      "version": "15.0.0",
+      "package": "@angular/compiler-cli",
+      "command": "npm install @angular/compiler-cli@15.2.10 --force",
+      "success": true,
+      "optional": false
+    },
+    {
+      "timestamp": 1770319467.5311518,
+      "action": "generate_package_fixes",
+      "version": "15.0.0",
+      "package": "@angular/compiler-cli",
+      "fixes_generated": 0,
+      "success": true
+    },
+    {
+      "timestamp": 1770319467.5311651,
+      "action": "apply_package_fixes",
+      "version": "15.0.0",
+      "package": "@angular/compiler-cli",
+      "status": "completed"
+    },
+    {
+      "timestamp": 1770319470.324757,
+      "action": "execute_package_npm_install",
+      "version": "15.0.0",
+      "package": "@angular/core",
+      "command": "npm install @angular/core@15.2.10 --force",
+      "success": true,
+      "optional": false
+    },
+    {
+      "timestamp": 1770319470.8468633,
+      "action": "generate_package_fixes",
+      "version": "15.0.0",
+      "package": "@angular/core",
+      "fixes_generated": 0,
+      "success": true
+    },
+    {
+      "timestamp": 1770319470.846886,
+      "action": "apply_package_fixes",
+      "version": "15.0.0",
+      "package": "@angular/core",
+      "status": "completed"
+    },
+    {
+      "timestamp": 1770319473.40042,
+      "action": "execute_package_npm_install",
+      "version": "15.0.0",
+      "package": "@angular/forms",
+      "command": "npm install @angular/forms@15.2.10 --force",
+      "success": true,
+      "optional": false
+    },
+    {
+      "timestamp": 1770319473.555897,
+      "action": "generate_package_fixes",
+      "version": "15.0.0",
+      "package": "@angular/forms",
+      "fixes_generated": 0,
+      "success": true
+    },
+    {
+      "timestamp": 1770319473.5559032,
+      "action": "apply_package_fixes",
+      "version": "15.0.0",
+      "package": "@angular/forms",
+      "status": "completed"
+    },
+    {
+      "timestamp": 1770319475.9036756,
+      "action": "execute_package_npm_install",
+      "version": "15.0.0",
+      "package": "@angular/platform-browser",
+      "command": "npm install @angular/platform-browser@15.2.10 --force",
+      "success": true,
+      "optional": false
+    },
+    {
+      "timestamp": 1770319475.9920604,
+      "action": "generate_package_fixes",
+      "version": "15.0.0",
+      "package": "@angular/platform-browser",
+      "fixes_generated": 0,
+      "success": true
+    },
+    {
+      "timestamp": 1770319475.9920669,
+      "action": "apply_package_fixes",
+      "version": "15.0.0",
+      "package": "@angular/platform-browser",
+      "status": "completed"
+    },
+    {
+      "timestamp": 1770319478.4818413,
+      "action": "execute_package_npm_install",
+      "version": "15.0.0",
+      "package": "@angular/platform-browser-dynamic",
+      "command": "npm install @angular/platform-browser-dynamic@15.2.10 --force",
+      "success": true,
+      "optional": false
+    },
+    {
+      "timestamp": 1770319478.4818726,
+      "action": "generate_package_fixes",
+      "version": "15.0.0",
+      "package": "@angular/platform-browser-dynamic",
+      "fixes_generated": 0,
+      "success": true,
+      "skipped": true,
+      "reason": "no breaking changes"
+    },
+    {
+      "timestamp": 1770319478.4818754,
+      "action": "apply_package_fixes",
+      "version": "15.0.0",
+      "package": "@angular/platform-browser-dynamic",
+      "status": "completed"
+    },
+    {
+      "timestamp": 1770319480.9705317,
+      "action": "execute_package_npm_install",
+      "version": "15.0.0",
+      "package": "@angular/router",
+      "command": "npm install @angular/router@15.2.10 --force",
+      "success": true,
+      "optional": false
+    },
+    {
+      "timestamp": 1770319481.5543458,
+      "action": "generate_package_fixes",
+      "version": "15.0.0",
+      "package": "@angular/router",
+      "fixes_generated": 0,
+      "success": true
+    },
+    {
+      "timestamp": 1770319481.5543523,
+      "action": "apply_package_fixes",
+      "version": "15.0.0",
+      "package": "@angular/router",
+      "status": "completed"
+    },
+    {
+      "timestamp": 1770319483.714997,
+      "action": "execute_package_npm_install",
+      "version": "15.0.0",
+      "package": "@types/jasmine",
+      "command": "npm install @types/jasmine@4.6.6 --force",
+      "success": true,
+      "optional": false
+    },
+    {
+      "timestamp": 1770319483.715006,
+      "action": "generate_package_fixes",
+      "version": "15.0.0",
+      "package": "@types/jasmine",
+      "fixes_generated": 0,
+      "success": true,
+      "skipped": true,
+      "reason": "no breaking changes"
+    },
+    {
+      "timestamp": 1770319483.7150083,
+      "action": "apply_package_fixes",
+      "version": "15.0.0",
+      "package": "@types/jasmine",
+      "status": "completed"
+    },
+    {
+      "timestamp": 1770319485.8910801,
+      "action": "execute_package_npm_install",
+      "version": "15.0.0",
+      "package": "@types/jest",
+      "command": "npm install @types/jest@29.5.14 --force",
+      "success": true,
+      "optional": false
+    },
+    {
+      "timestamp": 1770319485.891089,
+      "action": "generate_package_fixes",
+      "version": "15.0.0",
+      "package": "@types/jest",
+      "fixes_generated": 0,
+      "success": true,
+      "skipped": true,
+      "reason": "no breaking changes"
+    },
+    {
+      "timestamp": 1770319485.891091,
+      "action": "apply_package_fixes",
+      "version": "15.0.0",
+      "package": "@types/jest",
+      "status": "completed"
+    },
+    {
+      "timestamp": 1770319487.9874742,
+      "action": "execute_package_npm_install",
+      "version": "15.0.0",
+      "package": "jasmine-core",
+      "command": "npm install jasmine-core@4.6.1 --force",
+      "success": true,
+      "optional": false
+    },
+    {
+      "timestamp": 1770319487.9874976,
+      "action": "generate_package_fixes",
+      "version": "15.0.0",
+      "package": "jasmine-core",
+      "fixes_generated": 0,
+      "success": true,
+      "skipped": true,
+      "reason": "no breaking changes"
+    },
+    {
+      "timestamp": 1770319487.9874997,
+      "action": "apply_package_fixes",
+      "version": "15.0.0",
+      "package": "jasmine-core",
+      "status": "completed"
+    },
+    {
+      "timestamp": 1770319491.1421955,
+      "action": "execute_package_npm_install",
+      "version": "15.0.0",
+      "package": "jest-preset-angular",
+      "command": "npm install jest-preset-angular@13.1.6 --force",
+      "success": true,
+      "optional": false
+    },
+    {
+      "timestamp": 1770319491.1422126,
+      "action": "generate_package_fixes",
+      "version": "15.0.0",
+      "package": "jest-preset-angular",
+      "fixes_generated": 0,
+      "success": true,
+      "skipped": true,
+      "reason": "no breaking changes"
+    },
+    {
+      "timestamp": 1770319491.142226,
+      "action": "apply_package_fixes",
+      "version": "15.0.0",
+      "package": "jest-preset-angular",
+      "status": "completed"
+    },
+    {
+      "timestamp": 1770319493.3419662,
+      "action": "execute_package_npm_install",
+      "version": "15.0.0",
+      "package": "karma",
+      "command": "npm install karma@6.4.4 --force",
+      "success": true,
+      "optional": false
+    },
+    {
+      "timestamp": 1770319493.34198,
+      "action": "generate_package_fixes",
+      "version": "15.0.0",
+      "package": "karma",
+      "fixes_generated": 0,
+      "success": true,
+      "skipped": true,
+      "reason": "no breaking changes"
+    },
+    {
+      "timestamp": 1770319493.3419824,
+      "action": "apply_package_fixes",
+      "version": "15.0.0",
+      "package": "karma",
+      "status": "completed"
+    },
+    {
+      "timestamp": 1770319495.872249,
+      "action": "execute_package_npm_install",
+      "version": "15.0.0",
+      "package": "karma-chrome-launcher",
+      "command": "npm install karma-chrome-launcher@3.2.0 --force",
+      "success": true,
+      "optional": false
+    },
+    {
+      "timestamp": 1770319495.8723824,
+      "action": "generate_package_fixes",
+      "version": "15.0.0",
+      "package": "karma-chrome-launcher",
+      "fixes_generated": 0,
+      "success": true,
+      "skipped": true,
+      "reason": "no breaking changes"
+    },
+    {
+      "timestamp": 1770319495.8723865,
+      "action": "apply_package_fixes",
+      "version": "15.0.0",
+      "package": "karma-chrome-launcher",
+      "status": "completed"
+    },
+    {
+      "timestamp": 1770319498.2604768,
+      "action": "execute_package_npm_install",
+      "version": "15.0.0",
+      "package": "karma-coverage",
+      "command": "npm install karma-coverage@2.2.1 --force",
+      "success": true,
+      "optional": false
+    },
+    {
+      "timestamp": 1770319498.260506,
+      "action": "generate_package_fixes",
+      "version": "15.0.0",
+      "package": "karma-coverage",
+      "fixes_generated": 0,
+      "success": true,
+      "skipped": true,
+      "reason": "no breaking changes"
+    },
+    {
+      "timestamp": 1770319498.260508,
+      "action": "apply_package_fixes",
+      "version": "15.0.0",
+      "package": "karma-coverage",
+      "status": "completed"
+    },
+    {
+      "timestamp": 1770319500.5658197,
+      "action": "execute_package_npm_install",
+      "version": "15.0.0",
+      "package": "karma-jasmine",
+      "command": "npm install karma-jasmine@5.1.0 --force",
+      "success": true,
+      "optional": false
+    },
+    {
+      "timestamp": 1770319500.5658534,
+      "action": "generate_package_fixes",
+      "version": "15.0.0",
+      "package": "karma-jasmine",
+      "fixes_generated": 0,
+      "success": true,
+      "skipped": true,
+      "reason": "no breaking changes"
+    },
+    {
+      "timestamp": 1770319500.565871,
+      "action": "apply_package_fixes",
+      "version": "15.0.0",
+      "package": "karma-jasmine",
+      "status": "completed"
+    },
+    {
+      "timestamp": 1770319502.6731882,
+      "action": "execute_package_npm_install",
+      "version": "15.0.0",
+      "package": "karma-jasmine-html-reporter",
+      "command": "npm install karma-jasmine-html-reporter@2.2.0 --force",
+      "success": true,
+      "optional": false
+    },
+    {
+      "timestamp": 1770319502.6732094,
+      "action": "generate_package_fixes",
+      "version": "15.0.0",
+      "package": "karma-jasmine-html-reporter",
+      "fixes_generated": 0,
+      "success": true,
+      "skipped": true,
+      "reason": "no breaking changes"
+    },
+    {
+      "timestamp": 1770319502.6732125,
+      "action": "apply_package_fixes",
+      "version": "15.0.0",
+      "package": "karma-jasmine-html-reporter",
+      "status": "completed"
+    },
+    {
+      "timestamp": 1770319504.8351073,
+      "action": "execute_package_npm_install",
+      "version": "15.0.0",
+      "package": "rxjs",
+      "command": "npm install rxjs@7.8.2 --force",
+      "success": true,
+      "optional": false
+    },
+    {
+      "timestamp": 1770319505.350167,
+      "action": "generate_package_fixes",
+      "version": "15.0.0",
+      "package": "rxjs",
+      "fixes_generated": 0,
+      "success": true
+    },
+    {
+      "timestamp": 1770319505.3501735,
+      "action": "apply_package_fixes",
+      "version": "15.0.0",
+      "package": "rxjs",
+      "status": "completed"
+    },
+    {
+      "timestamp": 1770319507.8025534,
+      "action": "execute_package_npm_install",
+      "version": "15.0.0",
+      "package": "ts-jest",
+      "command": "npm install ts-jest@29.4.6 --force",
+      "success": true,
+      "optional": false
+    },
+    {
+      "timestamp": 1770319507.9151258,
+      "action": "generate_package_fixes",
+      "version": "15.0.0",
+      "package": "ts-jest",
+      "fixes_generated": 0,
+      "success": true
+    },
+    {
+      "timestamp": 1770319507.9151335,
+      "action": "apply_package_fixes",
+      "version": "15.0.0",
+      "package": "ts-jest",
+      "status": "completed"
+    },
+    {
+      "timestamp": 1770319510.1469216,
+      "action": "execute_package_npm_install",
+      "version": "15.0.0",
+      "package": "tslib",
+      "command": "npm install tslib@2.8.1 --force",
+      "success": true,
+      "optional": false
+    },
+    {
+      "timestamp": 1770319510.4801872,
+      "action": "generate_package_fixes",
+      "version": "15.0.0",
+      "package": "tslib",
+      "fixes_generated": 0,
+      "success": true
+    },
+    {
+      "timestamp": 1770319510.4801931,
+      "action": "apply_package_fixes",
+      "version": "15.0.0",
+      "package": "tslib",
+      "status": "completed"
+    },
+    {
+      "timestamp": 1770319512.965378,
+      "action": "execute_package_npm_install",
+      "version": "15.0.0",
+      "package": "typescript",
+      "command": "npm install typescript@4.9.5 --force",
+      "success": true,
+      "optional": false
+    },
+    {
+      "timestamp": 1770319513.1149955,
+      "action": "generate_package_fixes",
+      "version": "15.0.0",
+      "package": "typescript",
+      "fixes_generated": 0,
+      "success": true
+    },
+    {
+      "timestamp": 1770319513.1150026,
+      "action": "apply_package_fixes",
+      "version": "15.0.0",
+      "package": "typescript",
+      "status": "completed"
+    },
+    {
+      "timestamp": 1770319515.0071685,
+      "action": "execute_package_npm_install",
+      "version": "15.0.0",
+      "package": "zone.js",
+      "command": "npm install zone.js@0.13.3 --force",
+      "success": true,
+      "optional": false
+    },
+    {
+      "timestamp": 1770319515.007178,
+      "action": "generate_package_fixes",
+      "version": "15.0.0",
+      "package": "zone.js",
+      "fixes_generated": 0,
+      "success": true,
+      "skipped": true,
+      "reason": "no breaking changes"
+    },
+    {
+      "timestamp": 1770319515.00718,
+      "action": "apply_package_fixes",
+      "version": "15.0.0",
+      "package": "zone.js",
+      "status": "completed"
+    },
+    {
+      "timestamp": 1770319517.0024712,
+      "action": "finalize_package_installs",
+      "version": "15.0.0",
+      "command": "npm install --force",
+      "success": true
+    },
+    {
+      "timestamp": 1770319532.1403642,
+      "action": "check_build_after_packages",
+      "version": "15.0.0",
+      "status": "success",
+      "error_count": 0
+    },
+    {
+      "timestamp": 1770319532.1923687,
+      "action": "git_commit_before_ng_update",
+      "version": "15.0.0",
+      "command": "ng update @angular/cli --from=14 --to=15 --migrate-only"
+    },
+    {
+      "timestamp": 1770319538.7719743,
+      "action": "execute_command",
+      "version": "15.0.0",
+      "command": "ng update @angular/cli --from=14 --to=15 --migrate-only",
+      "success": true,
+      "output": "Using package manager: npm\nCollecting installed dependencies...\nFound 27 dependencies.\n",
+      "error": null
+    },
+    {
+      "timestamp": 1770319549.3675492,
+      "action": "check_build_after_command",
+      "version": "15.0.0",
+      "status": "success",
+      "error_count": 0,
+      "command_index": 0,
+      "command": "ng update @angular/cli --from=14 --to=15 --migrate-only",
+      "output": null
+    },
+    {
+      "timestamp": 1770319556.711886,
+      "action": "execute_command",
+      "version": "15.0.0",
+      "command": "ng update @angular/core --from=14 --to=15 --migrate-only",
+      "success": true,
+      "output": "Using package manager: npm\nCollecting installed dependencies...\nFound 27 dependencies.\n** Executing migrations of package '@angular/core' **\n\n\u276f In Angular version 15, the deprecated `relativeLinkResolution` config parameter of the Router is removed.\n  This migration removes all `relativeLinkResolution` fields from the Router config objects.\n  Migration completed (No changes made).\n\n\u276f Since Angular v15, the `RouterLink` contains the logic of the `RouterLinkWithHref` directive.\n  This migration re",
+      "error": null
+    },
+    {
+      "timestamp": 1770319567.3935394,
+      "action": "check_build_after_command",
+      "version": "15.0.0",
+      "status": "success",
+      "error_count": 0,
+      "command_index": 1,
+      "command": "ng update @angular/core --from=14 --to=15 --migrate-only",
+      "output": null
+    },
+    {
+      "timestamp": 1770319567.3977559,
+      "action": "detect_test_frameworks",
+      "version": "15.0.0",
+      "unit_framework": "jest",
+      "e2e_framework": null,
+      "frameworks_to_test": [
+        "unit"
+      ]
+    },
+    {
+      "timestamp": 1770319569.017136,
+      "action": "verify_tests",
+      "version": "15.0.0",
+      "status": "failing",
+      "failure_count": 8,
+      "retry_count": 0,
+      "test_type": "unit"
+    },
+    {
+      "timestamp": 1770319608.5425742,
+      "action": "validate_and_fix_test_config",
+      "version": "15.0.0",
+      "fixes_applied": 0,
+      "retry_count": 1,
+      "validated": false,
+      "config_files_found": 4,
+      "config_related_failures_found": 8,
+      "test_type": "unit"
+    },
+    {
+      "timestamp": 1770319610.5749242,
+      "action": "verify_tests",
+      "version": "15.0.0",
+      "status": "failing",
+      "failure_count": 8,
+      "retry_count": 0,
+      "test_type": "unit"
+    },
+    {
+      "timestamp": 1770319648.477873,
+      "action": "validate_and_fix_test_config",
+      "version": "15.0.0",
+      "fixes_applied": 2,
+      "retry_count": 2,
+      "validated": false,
+      "config_files_found": 4,
+      "config_related_failures_found": 8,
+      "test_type": "unit"
+    },
+    {
+      "timestamp": 1770319689.6582358,
+      "action": "verify_tests",
+      "version": "15.0.0",
+      "status": "failing",
+      "failure_count": 35,
+      "retry_count": 0,
+      "test_type": "unit"
+    },
+    {
+      "timestamp": 1770320007.1727765,
+      "action": "analyze_and_fix_tests",
+      "version": "15.0.0",
+      "fixes_applied": 41,
+      "batches_processed": 8,
+      "retry_count": 1,
+      "test_type": "unit"
+    },
+    {
+      "timestamp": 1770320012.072932,
+      "action": "verify_tests",
+      "version": "15.0.0",
+      "status": "failing",
+      "failure_count": 10,
+      "retry_count": 1,
+      "test_type": "unit"
+    },
+    {
+      "timestamp": 1770320090.3423858,
+      "action": "analyze_and_fix_tests",
+      "version": "15.0.0",
+      "fixes_applied": 7,
+      "batches_processed": 3,
+      "retry_count": 2,
+      "test_type": "unit"
+    },
+    {
+      "timestamp": 1770320125.0176067,
+      "action": "verify_tests",
+      "version": "15.0.0",
+      "status": "failing",
+      "failure_count": 7,
+      "retry_count": 2,
+      "test_type": "unit"
+    },
+    {
+      "timestamp": 1770320192.7017148,
+      "action": "analyze_and_fix_tests",
+      "version": "15.0.0",
+      "fixes_applied": 6,
+      "batches_processed": 2,
+      "retry_count": 3,
+      "test_type": "unit"
+    },
+    {
+      "timestamp": 1770320196.970662,
+      "action": "verify_tests",
+      "version": "15.0.0",
+      "status": "failing",
+      "failure_count": 1,
+      "retry_count": 3,
+      "test_type": "unit"
+    },
+    {
+      "timestamp": 1770320217.313955,
+      "action": "analyze_and_fix_tests",
+      "version": "15.0.0",
+      "fixes_applied": 1,
+      "batches_processed": 1,
+      "retry_count": 4,
+      "test_type": "unit"
+    },
+    {
+      "timestamp": 1770320220.48329,
+      "action": "verify_tests",
+      "version": "15.0.0",
+      "status": "failing",
+      "failure_count": 1,
+      "retry_count": 4,
+      "test_type": "unit"
+    },
+    {
+      "timestamp": 1770320234.7168808,
+      "action": "analyze_and_fix_tests",
+      "version": "15.0.0",
+      "fixes_applied": 1,
+      "batches_processed": 1,
+      "retry_count": 5,
+      "test_type": "unit"
+    },
+    {
+      "timestamp": 1770320237.9480386,
+      "action": "verify_tests",
+      "version": "15.0.0",
+      "status": "failing",
+      "failure_count": 1,
+      "retry_count": 5,
+      "test_type": "unit"
+    },
+    {
+      "timestamp": 1770320254.4129162,
+      "action": "analyze_and_fix_tests",
+      "version": "15.0.0",
+      "fixes_applied": 1,
+      "batches_processed": 1,
+      "retry_count": 6,
+      "test_type": "unit"
+    },
+    {
+      "timestamp": 1770320258.4751046,
+      "action": "verify_tests",
+      "version": "15.0.0",
+      "status": "failing",
+      "failure_count": 1,
+      "retry_count": 6,
+      "test_type": "unit"
+    },
+    {
+      "timestamp": 1770320276.927374,
+      "action": "analyze_and_fix_tests",
+      "version": "15.0.0",
+      "fixes_applied": 1,
+      "batches_processed": 1,
+      "retry_count": 7,
+      "test_type": "unit"
+    },
+    {
+      "timestamp": 1770320280.111642,
+      "action": "verify_tests",
+      "version": "15.0.0",
+      "status": "failing",
+      "failure_count": 1,
+      "retry_count": 7,
+      "test_type": "unit"
+    },
+    {
+      "timestamp": 1770320312.5439525,
+      "action": "analyze_and_fix_tests",
+      "version": "15.0.0",
+      "fixes_applied": 2,
+      "batches_processed": 1,
+      "retry_count": 8,
+      "test_type": "unit"
+    },
+    {
+      "timestamp": 1770320316.5811205,
+      "action": "verify_tests",
+      "version": "15.0.0",
+      "status": "failing",
+      "failure_count": 1,
+      "retry_count": 8,
+      "test_type": "unit"
+    },
+    {
+      "timestamp": 1770320330.8351119,
+      "action": "analyze_and_fix_tests",
+      "version": "15.0.0",
+      "fixes_applied": 1,
+      "batches_processed": 1,
+      "retry_count": 9,
+      "test_type": "unit"
+    },
+    {
+      "timestamp": 1770320334.8318157,
+      "action": "verify_tests",
+      "version": "15.0.0",
+      "status": "passing",
+      "failure_count": 0,
+      "retry_count": 9,
+      "test_type": "unit"
+    },
+    {
+      "timestamp": 1770320334.834914,
+      "action": "check_version_completion",
+      "version": "15.0.0",
+      "commands_completed": true,
+      "deprecations_completed": true,
+      "build_status": "success"
+    }
+  ],
+  "applied_fixes": [],
+  "dependency_warnings": [],
+  "analyzed_packages": [
+    {
+      "version": "15.0.0",
+      "source_version": "14.0.0",
+      "packages": [
+        {
+          "name": "@angular-devkit/build-angular",
+          "currentVersion": "14.0.0",
+          "targetVersion": "15.2.11",
+          "requiredBy": [
+            "root"
+          ],
+          "dependencyType": [
+            "root"
+          ],
+          "optional": false,
+          "angularDependent": true
+        },
+        {
+          "name": "@angular/animations",
+          "currentVersion": "14.2.11",
+          "targetVersion": "15.2.10",
+          "requiredBy": [
+            "root",
+            "@angular/platform-browser"
+          ],
+          "dependencyType": [
+            "root",
+            "peerDependency"
+          ],
+          "optional": false,
+          "angularDependent": true
+        },
+        {
+          "name": "@angular/cli",
+          "currentVersion": "14.0.0",
+          "targetVersion": "15.2.11",
+          "requiredBy": [
+            "root"
+          ],
+          "dependencyType": [
+            "root"
+          ],
+          "optional": false,
+          "angularDependent": true
+        },
+        {
+          "name": "@angular/common",
+          "currentVersion": "14.2.11",
+          "targetVersion": "15.2.10",
+          "requiredBy": [
+            "root",
+            "@angular/forms",
+            "@angular/platform-browser",
+            "@angular/platform-browser-dynamic",
+            "@angular/router"
+          ],
+          "dependencyType": [
+            "root",
+            "peerDependency"
+          ],
+          "optional": false,
+          "angularDependent": true
+        },
+        {
+          "name": "@angular/compiler",
+          "currentVersion": "14.2.11",
+          "targetVersion": "15.2.10",
+          "requiredBy": [
+            "root",
+            "@angular/platform-browser-dynamic",
+            "@angular/compiler-cli"
+          ],
+          "dependencyType": [
+            "root",
+            "peerDependency"
+          ],
+          "optional": false,
+          "angularDependent": true
+        },
+        {
+          "name": "@angular/compiler-cli",
+          "currentVersion": "14.0.0",
+          "targetVersion": "15.2.10",
+          "requiredBy": [
+            "root",
+            "@angular-devkit/build-angular"
+          ],
+          "dependencyType": [
+            "root",
+            "peerDependency"
+          ],
+          "optional": false,
+          "angularDependent": true
+        },
+        {
+          "name": "@angular/core",
+          "currentVersion": "14.2.11",
+          "targetVersion": "15.2.10",
+          "requiredBy": [
+            "root",
+            "@angular/animations",
+            "@angular/common",
+            "@angular/compiler",
+            "@angular/forms",
+            "@angular/platform-browser",
+            "@angular/platform-browser-dynamic",
+            "@angular/router"
+          ],
+          "dependencyType": [
+            "root",
+            "peerDependency"
+          ],
+          "optional": false,
+          "angularDependent": true
+        },
+        {
+          "name": "@angular/forms",
+          "currentVersion": "14.2.11",
+          "targetVersion": "15.2.10",
+          "requiredBy": [
+            "root"
+          ],
+          "dependencyType": [
+            "root"
+          ],
+          "optional": false,
+          "angularDependent": true
+        },
+        {
+          "name": "@angular/platform-browser",
+          "currentVersion": "14.2.11",
+          "targetVersion": "15.2.10",
+          "requiredBy": [
+            "root",
+            "@angular/forms",
+            "@angular/platform-browser-dynamic",
+            "@angular/router"
+          ],
+          "dependencyType": [
+            "root",
+            "peerDependency"
+          ],
+          "optional": false,
+          "angularDependent": true
+        },
+        {
+          "name": "@angular/platform-browser-dynamic",
+          "currentVersion": "14.2.11",
+          "targetVersion": "15.2.10",
+          "requiredBy": [
+            "root"
+          ],
+          "dependencyType": [
+            "root"
+          ],
+          "optional": false,
+          "angularDependent": true
+        },
+        {
+          "name": "@angular/router",
+          "currentVersion": "14.2.11",
+          "targetVersion": "15.2.10",
+          "requiredBy": [
+            "root"
+          ],
+          "dependencyType": [
+            "root"
+          ],
+          "optional": false,
+          "angularDependent": true
+        },
+        {
+          "name": "@types/jasmine",
+          "currentVersion": "4.0.0",
+          "targetVersion": "4.6.6",
+          "requiredBy": [
+            "root"
+          ],
+          "dependencyType": [
+            "root"
+          ],
+          "optional": true,
+          "angularDependent": false
+        },
+        {
+          "name": "@types/jest",
+          "currentVersion": "29.5.12",
+          "targetVersion": "29.5.14",
+          "requiredBy": [
+            "root"
+          ],
+          "dependencyType": [
+            "root"
+          ],
+          "optional": true,
+          "angularDependent": false
+        },
+        {
+          "name": "jasmine-core",
+          "currentVersion": "4.1.0",
+          "targetVersion": "4.6.1",
+          "requiredBy": [
+            "root"
+          ],
+          "dependencyType": [
+            "root"
+          ],
+          "optional": true,
+          "angularDependent": false
+        },
+        {
+          "name": "jest-preset-angular",
+          "currentVersion": "12.2.4",
+          "targetVersion": "13.1.6",
+          "requiredBy": [
+            "root"
+          ],
+          "dependencyType": [
+            "root"
+          ],
+          "optional": false,
+          "angularDependent": true
+        },
+        {
+          "name": "karma",
+          "currentVersion": "6.3.0",
+          "targetVersion": "6.4.4",
+          "requiredBy": [
+            "root"
+          ],
+          "dependencyType": [
+            "root"
+          ],
+          "optional": true,
+          "angularDependent": false
+        },
+        {
+          "name": "karma-chrome-launcher",
+          "currentVersion": "3.1.0",
+          "targetVersion": "3.2.0",
+          "requiredBy": [
+            "root"
+          ],
+          "dependencyType": [
+            "root"
+          ],
+          "optional": true,
+          "angularDependent": false
+        },
+        {
+          "name": "karma-coverage",
+          "currentVersion": "2.2.0",
+          "targetVersion": "2.2.1",
+          "requiredBy": [
+            "root"
+          ],
+          "dependencyType": [
+            "root"
+          ],
+          "optional": true,
+          "angularDependent": false
+        },
+        {
+          "name": "karma-jasmine",
+          "currentVersion": "5.0.0",
+          "targetVersion": "5.1.0",
+          "requiredBy": [
+            "root"
+          ],
+          "dependencyType": [
+            "root"
+          ],
+          "optional": true,
+          "angularDependent": false
+        },
+        {
+          "name": "karma-jasmine-html-reporter",
+          "currentVersion": "1.7.0",
+          "targetVersion": "2.2.0",
+          "requiredBy": [
+            "root"
+          ],
+          "dependencyType": [
+            "root"
+          ],
+          "optional": true,
+          "angularDependent": false
+        },
+        {
+          "name": "rxjs",
+          "currentVersion": "7.5.7",
+          "targetVersion": "7.8.2",
+          "requiredBy": [
+            "root"
+          ],
+          "dependencyType": [
+            "root"
+          ],
+          "optional": true,
+          "angularDependent": false
+        },
+        {
+          "name": "ts-jest",
+          "currentVersion": "29.2.5",
+          "targetVersion": "29.4.6",
+          "requiredBy": [
+            "root"
+          ],
+          "dependencyType": [
+            "root"
+          ],
+          "optional": true,
+          "angularDependent": false
+        },
+        {
+          "name": "tslib",
+          "currentVersion": "2.4.1",
+          "targetVersion": "2.8.1",
+          "requiredBy": [
+            "root"
+          ],
+          "dependencyType": [
+            "root"
+          ],
+          "optional": true,
+          "angularDependent": false
+        },
+        {
+          "name": "typescript",
+          "currentVersion": "4.7.2",
+          "targetVersion": "4.9.5",
+          "requiredBy": [
+            "root"
+          ],
+          "dependencyType": [
+            "root"
+          ],
+          "optional": true,
+          "angularDependent": false
+        },
+        {
+          "name": "zone.js",
+          "currentVersion": "0.12.0",
+          "targetVersion": "0.13.3",
+          "requiredBy": [
+            "root"
+          ],
+          "dependencyType": [
+            "root"
+          ],
+          "optional": true,
+          "angularDependent": false
+        }
+      ],
+      "total_count": 25
+    }
+  ]
+}
