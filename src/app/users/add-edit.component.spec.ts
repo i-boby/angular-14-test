@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { AddEditComponent } from './add-edit.component';
 import { ReactiveFormsModule, FormBuilder } from '@angular/forms';
+import { CommonModule } from '@angular/common';
 import { Router, ActivatedRoute } from '@angular/router';
 import { of, throwError } from 'rxjs';
 import { AccountService, AlertService } from '../services';
@@ -31,9 +32,8 @@ describe('AddEditComponent', () => {
 
     await TestBed.configureTestingModule({
       declarations: [AddEditComponent],
-      imports: [ReactiveFormsModule],
+      imports: [ReactiveFormsModule, CommonModule],
       providers: [
-        FormBuilder,
         { provide: AccountService, useValue: mockAccountService },
         { provide: AlertService, useValue: mockAlertService },
         { provide: Router, useValue: mockRouter },

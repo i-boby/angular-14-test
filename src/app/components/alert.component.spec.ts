@@ -1,6 +1,8 @@
 import { ComponentFixture, TestBed, fakeAsync, tick } from '@angular/core/testing';
 import { Router, NavigationStart } from '@angular/router';
 import { of, Subject } from 'rxjs';
+import { CommonModule } from '@angular/common';
+import { NO_ERRORS_SCHEMA } from '@angular/core';
 
 import { AlertComponent } from './alert.component';
 import { AlertService } from '../services';
@@ -27,11 +29,13 @@ describe('AlertComponent', () => {
         };
 
         await TestBed.configureTestingModule({
+            imports: [CommonModule],
             declarations: [AlertComponent],
             providers: [
                 { provide: AlertService, useValue: alertServiceMock },
                 { provide: Router, useValue: routerMock }
-            ]
+            ],
+            schemas: [NO_ERRORS_SCHEMA]
         }).compileComponents();
 
         fixture = TestBed.createComponent(AlertComponent);
