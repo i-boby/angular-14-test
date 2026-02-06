@@ -1,3 +1,4 @@
+import 'zone.js';
 import './polyfills';
 
 import { enableProdMode } from '@angular/core';
