@@ -5,6 +5,7 @@ import { of, Subject } from 'rxjs';
 import { AlertComponent } from './alert.component';
 import { AlertService } from '../services';
 import { Alert, AlertType } from '../models';
+import { Subscription } from 'rxjs';
 
 describe('AlertComponent', () => {
     let component: AlertComponent;
