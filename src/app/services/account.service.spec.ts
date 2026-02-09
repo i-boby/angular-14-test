@@ -30,10 +30,10 @@ describe('AccountService', () => {
             ]
         });
 
+        localStorage.setItem('user', JSON.stringify(mockUser));
+        
         service = TestBed.inject(AccountService);
         httpMock = TestBed.inject(HttpTestingController);
-
-        localStorage.setItem('user', JSON.stringify(mockUser));
     });
 
     afterEach(() => {
@@ -69,7 +69,7 @@ describe('AccountService', () => {
             service.login('ShashankBharadwaj', 'password123').subscribe();
             const req = httpMock.expectOne(`${environment.apiUrl}/users/authenticate`);
 
-            expect(req.request.body.user).toBe('ShashankBharadwaj');
+            expect(req.request.body.username).toBe('ShashankBharadwaj');
         });
     });
 
@@ -77,7 +77,7 @@ describe('AccountService', () => {
         it('should clear user from localStorage and navigate to login', () => {
             service.logout();
 
-            expect(service.userValue).toEqual({});
+            expect(service.userValue).toBeNull();
 
             expect(localStorage.getItem('user')).toBeNull();
             expect(routerMock.navigate).toHaveBeenCalledWith(['/account/login']);
@@ -91,7 +91,7 @@ describe('AccountService', () => {
             service.register(newUser).subscribe();
             const req = httpMock.expectOne(`${environment.apiUrl}/users/register`);
 
-            expect(req.request.method).toBe('PUT');
+            expect(req.request.method).toBe('POST');
         });
     });
 
@@ -107,7 +107,7 @@ describe('AccountService', () => {
 
             const updatedUser = JSON.parse(localStorage.getItem('user')!);
 
-            expect(updatedUser.firstName).toBe('John');
+            expect(updatedUser.firstName).toBe('Shashank');
         });
 
         it('should not update user if ID does not match current user', () => {
@@ -117,7 +117,8 @@ describe('AccountService', () => {
             const req = httpMock.expectOne(`${environment.apiUrl}/users/999`);
             req.flush({});
 
-            expect(service.userValue).toBeNull();
+            expect(service.userValue).not.toBeNull();
+            expect(service.userValue?.id).toBe('101');
         });
     });
 
@@ -125,8 +126,8 @@ describe('AccountService', () => {
         it('should call logout if deleting current user', () => {
             const spyLogout = jest.spyOn(service, 'logout');
 
-            service.delete('1').subscribe();
-            const req = httpMock.expectOne(`${environment.apiUrl}/users/1`);
+            service.delete('101').subscribe();
+            const req = httpMock.expectOne(`${environment.apiUrl}/users/101`);
             req.flush({});
 
             expect(spyLogout).toHaveBeenCalledTimes(1);
@@ -135,11 +136,11 @@ describe('AccountService', () => {
         it('should not call logout if deleting another user', () => {
             const spyLogout = jest.spyOn(service, 'logout');
 
-            service.delete('2').subscribe();
-            const req = httpMock.expectOne(`${environment.apiUrl}/users/2`);
+            service.delete('999').subscribe();
+            const req = httpMock.expectOne(`${environment.apiUrl}/users/999`);
             req.flush({});
 
-            expect(spyLogout).toHaveBeenCalled();
+            expect(spyLogout).not.toHaveBeenCalled();
         });
     });
 });
