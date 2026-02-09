@@ -5,6 +5,7 @@ import { of, throwError } from 'rxjs';
 
 import { LoginComponent } from './login.component';
 import { AccountService, AlertService } from '../services';
+import { CommonModule } from '@angular/common';
 
 class MockAccountService {
     login = jest.fn();
@@ -24,8 +25,8 @@ describe('LoginComponent', () => {
 
     beforeEach(async () => {
         await TestBed.configureTestingModule({
-            imports: [ReactiveFormsModule],
             declarations: [LoginComponent],
+            imports: [ReactiveFormsModule, CommonModule],
             providers: [
                 FormBuilder,
                 { provide: AccountService, useClass: MockAccountService },
@@ -39,7 +40,8 @@ describe('LoginComponent', () => {
                     useValue: { navigateByUrl: jest.fn() },
                 },
             ],
-        }).compileComponents();
+        })
+        .compileComponents();
 
         fixture = TestBed.createComponent(LoginComponent);
         component = fixture.componentInstance;

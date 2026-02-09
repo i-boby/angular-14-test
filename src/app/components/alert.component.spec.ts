@@ -5,6 +5,7 @@ import { of, Subject } from 'rxjs';
 import { AlertComponent } from './alert.component';
 import { AlertService } from '../services';
 import { Alert, AlertType } from '../models';
+import { CommonModule } from '@angular/common';
 
 describe('AlertComponent', () => {
     let component: AlertComponent;
@@ -27,6 +28,7 @@ describe('AlertComponent', () => {
         };
 
         await TestBed.configureTestingModule({
+            imports: [CommonModule],
             declarations: [AlertComponent],
             providers: [
                 { provide: AlertService, useValue: alertServiceMock },
@@ -48,7 +50,7 @@ describe('AlertComponent', () => {
             const alertSubject = new Subject<Alert>();
             alertServiceMock.onAlert.mockReturnValue(alertSubject.asObservable());
 
-            component.ngOnInit();
+            fixture.detectChanges();
             alertSubject.next(alert);
 
             expect(component.alerts.length).toBe(1);
@@ -57,7 +59,7 @@ describe('AlertComponent', () => {
 
         it('should clear alerts on navigation', () => {
             alertServiceMock.onAlert.mockReturnValue(of());
-            component.ngOnInit();
+            fixture.detectChanges();
 
             routerEvents$.next(new NavigationStart(1, '/home'));
             expect(alertServiceMock.clear).toHaveBeenCalledWith('default-alert');
@@ -66,7 +68,7 @@ describe('AlertComponent', () => {
 
     describe('removeAlert', () => {
         it('should remove the alert immediately if fade is false', () => {
-            component.ngOnInit();
+            fixture.detectChanges();
             const alert: Alert = { message: 'Remove me', type: AlertType.Warning };
             component.alerts = [alert];
             component.fade = false;
@@ -77,7 +79,7 @@ describe('AlertComponent', () => {
         });
 
         it('should fade out and remove alert after timeout if fade is true', fakeAsync(() => {
-            component.ngOnInit();
+            fixture.detectChanges();
             const alert: Alert = { message: 'Fade out', type: AlertType.Info };
             component.alerts = [alert];
             component.fade = true;
@@ -92,7 +94,7 @@ describe('AlertComponent', () => {
 
     describe('cssClass', () => {
         it('should return correct classes for success alert', () => {
-            component.ngOnInit();
+            fixture.detectChanges();
             const alert: Alert = { message: 'Done', type: AlertType.Success };
             const css = component.cssClass(alert);
 
@@ -101,7 +103,7 @@ describe('AlertComponent', () => {
         });
 
         it('should not break when alert is undefined', () => {
-            component.ngOnInit();
+            fixture.detectChanges();
             const css = component.cssClass(undefined as any);
             expect(css).toBeUndefined();
         });
@@ -110,7 +112,7 @@ describe('AlertComponent', () => {
     describe('ngOnDestroy', () => {
         it('should unsubscribe from alert and route subscriptions', () => {
             alertServiceMock.onAlert.mockReturnValue(of({ message: 'x' }));
-            component.ngOnInit();
+            fixture.detectChanges();
 
             const alertUnsubSpy = jest.spyOn(component.alertSubscription, 'unsubscribe');
             const routeUnsubSpy = jest.spyOn(component.routeSubscription, 'unsubscribe');

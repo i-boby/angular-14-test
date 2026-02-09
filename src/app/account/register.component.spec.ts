@@ -5,6 +5,7 @@ import { of, throwError } from 'rxjs';
 
 import { RegisterComponent } from './register.component';
 import { AccountService, AlertService } from '../services';
+import { CommonModule } from '@angular/common';
 
 describe('RegisterComponent', () => {
   let component: RegisterComponent;
@@ -19,15 +20,18 @@ describe('RegisterComponent', () => {
     routerSpy = { navigate: jest.fn() } as any;
 
     await TestBed.configureTestingModule({
-      imports: [ReactiveFormsModule],
-      declarations: [RegisterComponent],
+      imports: [CommonModule, ReactiveFormsModule, RegisterComponent],
       providers: [
         { provide: AccountService, useValue: accountServiceSpy },
         { provide: AlertService, useValue: alertServiceSpy },
         { provide: Router, useValue: routerSpy },
         { provide: ActivatedRoute, useValue: { snapshot: { params: {} } } }
       ]
-    }).compileComponents();
+    })
+    .overrideComponent(RegisterComponent, {
+      set: { standalone: true, imports: [CommonModule, ReactiveFormsModule] }
+    })
+    .compileComponents();
   });
 
   beforeEach(() => {
