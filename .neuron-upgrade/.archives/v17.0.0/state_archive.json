@@ -1,0 +1,1222 @@
+{
+  "version": "17.0.0",
+  "source_version": "16.0.0",
+  "upgrade_log": [
+    {
+      "timestamp": 1770731082.3136773,
+      "action": "transition_to_next_version",
+      "version": "17.0.0",
+      "from_version": "16.0.0",
+      "to_version": "17.0.0",
+      "version_index": 2,
+      "status": "success"
+    },
+    {
+      "timestamp": 1770733106.6986263,
+      "action": "run_dependency_analysis",
+      "version": "17.0.0",
+      "packages_analyzed": 14,
+      "skipped_packages": 16,
+      "status": "success"
+    },
+    {
+      "timestamp": 1770733152.2576296,
+      "action": "generate_current_version_playbook",
+      "version": "17.0.0",
+      "source_version": "16.0.0",
+      "package_upgrade_step_count": 14,
+      "command_count": 2,
+      "deprecation_count": 2,
+      "packages_count": 14,
+      "status": "success"
+    },
+    {
+      "timestamp": 1770733153.3479614,
+      "action": "prepare_package_upgrades",
+      "version": "17.0.0",
+      "node_modules_removed": true,
+      "lock_file_removed": true,
+      "status": "success"
+    },
+    {
+      "timestamp": 1770733174.8530653,
+      "action": "execute_package_npm_install",
+      "version": "17.0.0",
+      "package": "@angular-devkit/build-angular",
+      "command": "npm install @angular-devkit/build-angular@17.3.17 --force",
+      "success": true,
+      "optional": false
+    },
+    {
+      "timestamp": 1770733175.761877,
+      "action": "generate_package_fixes",
+      "version": "17.0.0",
+      "package": "@angular-devkit/build-angular",
+      "fixes_generated": 0,
+      "success": true
+    },
+    {
+      "timestamp": 1770733175.761894,
+      "action": "apply_package_fixes",
+      "version": "17.0.0",
+      "package": "@angular-devkit/build-angular",
+      "status": "completed"
+    },
+    {
+      "timestamp": 1770733178.5409465,
+      "action": "execute_package_npm_install",
+      "version": "17.0.0",
+      "package": "@angular/animations",
+      "command": "npm install @angular/animations@17.3.12 --force",
+      "success": true,
+      "optional": false
+    },
+    {
+      "timestamp": 1770733178.5409703,
+      "action": "generate_package_fixes",
+      "version": "17.0.0",
+      "package": "@angular/animations",
+      "fixes_generated": 0,
+      "success": true,
+      "skipped": true,
+      "reason": "no breaking changes"
+    },
+    {
+      "timestamp": 1770733178.540974,
+      "action": "apply_package_fixes",
+      "version": "17.0.0",
+      "package": "@angular/animations",
+      "status": "completed"
+    },
+    {
+      "timestamp": 1770733182.0293727,
+      "action": "execute_package_npm_install",
+      "version": "17.0.0",
+      "package": "@angular/cli",
+      "command": "npm install @angular/cli@17.3.17 --force",
+      "success": true,
+      "optional": false
+    },
+    {
+      "timestamp": 1770733182.0294456,
+      "action": "generate_package_fixes",
+      "version": "17.0.0",
+      "package": "@angular/cli",
+      "fixes_generated": 0,
+      "success": true,
+      "skipped": true,
+      "reason": "no breaking changes"
+    },
+    {
+      "timestamp": 1770733182.0294487,
+      "action": "apply_package_fixes",
+      "version": "17.0.0",
+      "package": "@angular/cli",
+      "status": "completed"
+    },
+    {
+      "timestamp": 1770733184.8424196,
+      "action": "execute_package_npm_install",
+      "version": "17.0.0",
+      "package": "@angular/common",
+      "command": "npm install @angular/common@17.3.12 --force",
+      "success": true,
+      "optional": false
+    },
+    {
+      "timestamp": 1770733185.0988815,
+      "action": "generate_package_fixes",
+      "version": "17.0.0",
+      "package": "@angular/common",
+      "fixes_generated": 0,
+      "success": true
+    },
+    {
+      "timestamp": 1770733185.0988898,
+      "action": "apply_package_fixes",
+      "version": "17.0.0",
+      "package": "@angular/common",
+      "status": "completed"
+    },
+    {
+      "timestamp": 1770733187.676096,
+      "action": "execute_package_npm_install",
+      "version": "17.0.0",
+      "package": "@angular/compiler",
+      "command": "npm install @angular/compiler@17.3.12 --force",
+      "success": true,
+      "optional": false
+    },
+    {
+      "timestamp": 1770733188.1577628,
+      "action": "generate_package_fixes",
+      "version": "17.0.0",
+      "package": "@angular/compiler",
+      "fixes_generated": 0,
+      "success": true
+    },
+    {
+      "timestamp": 1770733188.157792,
+      "action": "apply_package_fixes",
+      "version": "17.0.0",
+      "package": "@angular/compiler",
+      "status": "completed"
+    },
+    {
+      "timestamp": 1770733190.789756,
+      "action": "execute_package_npm_install",
+      "version": "17.0.0",
+      "package": "@angular/compiler-cli",
+      "command": "npm install @angular/compiler-cli@17.3.12 --force",
+      "success": true,
+      "optional": false
+    },
+    {
+      "timestamp": 1770733190.94389,
+      "action": "generate_package_fixes",
+      "version": "17.0.0",
+      "package": "@angular/compiler-cli",
+      "fixes_generated": 0,
+      "success": true
+    },
+    {
+      "timestamp": 1770733190.9438975,
+      "action": "apply_package_fixes",
+      "version": "17.0.0",
+      "package": "@angular/compiler-cli",
+      "status": "completed"
+    },
+    {
+      "timestamp": 1770733193.440542,
+      "action": "execute_package_npm_install",
+      "version": "17.0.0",
+      "package": "@angular/core",
+      "command": "npm install @angular/core@17.3.12 --force",
+      "success": true,
+      "optional": false
+    },
+    {
+      "timestamp": 1770733193.916284,
+      "action": "generate_package_fixes",
+      "version": "17.0.0",
+      "package": "@angular/core",
+      "fixes_generated": 0,
+      "success": true
+    },
+    {
+      "timestamp": 1770733193.916297,
+      "action": "apply_package_fixes",
+      "version": "17.0.0",
+      "package": "@angular/core",
+      "status": "completed"
+    },
+    {
+      "timestamp": 1770733196.3272498,
+      "action": "execute_package_npm_install",
+      "version": "17.0.0",
+      "package": "@angular/forms",
+      "command": "npm install @angular/forms@17.3.12 --force",
+      "success": true,
+      "optional": false
+    },
+    {
+      "timestamp": 1770733196.426526,
+      "action": "generate_package_fixes",
+      "version": "17.0.0",
+      "package": "@angular/forms",
+      "fixes_generated": 0,
+      "success": true
+    },
+    {
+      "timestamp": 1770733196.4265308,
+      "action": "apply_package_fixes",
+      "version": "17.0.0",
+      "package": "@angular/forms",
+      "status": "completed"
+    },
+    {
+      "timestamp": 1770733198.7525296,
+      "action": "execute_package_npm_install",
+      "version": "17.0.0",
+      "package": "@angular/platform-browser",
+      "command": "npm install @angular/platform-browser@17.3.12 --force",
+      "success": true,
+      "optional": false
+    },
+    {
+      "timestamp": 1770733198.8808386,
+      "action": "generate_package_fixes",
+      "version": "17.0.0",
+      "package": "@angular/platform-browser",
+      "fixes_generated": 0,
+      "success": true
+    },
+    {
+      "timestamp": 1770733198.8808439,
+      "action": "apply_package_fixes",
+      "version": "17.0.0",
+      "package": "@angular/platform-browser",
+      "status": "completed"
+    },
+    {
+      "timestamp": 1770733201.3121386,
+      "action": "execute_package_npm_install",
+      "version": "17.0.0",
+      "package": "@angular/platform-browser-dynamic",
+      "command": "npm install @angular/platform-browser-dynamic@17.3.12 --force",
+      "success": true,
+      "optional": false
+    },
+    {
+      "timestamp": 1770733201.3121717,
+      "action": "generate_package_fixes",
+      "version": "17.0.0",
+      "package": "@angular/platform-browser-dynamic",
+      "fixes_generated": 0,
+      "success": true,
+      "skipped": true,
+      "reason": "no breaking changes"
+    },
+    {
+      "timestamp": 1770733201.3121743,
+      "action": "apply_package_fixes",
+      "version": "17.0.0",
+      "package": "@angular/platform-browser-dynamic",
+      "status": "completed"
+    },
+    {
+      "timestamp": 1770733203.8018563,
+      "action": "execute_package_npm_install",
+      "version": "17.0.0",
+      "package": "@angular/router",
+      "command": "npm install @angular/router@17.3.12 --force",
+      "success": true,
+      "optional": false
+    },
+    {
+      "timestamp": 1770733204.2728496,
+      "action": "generate_package_fixes",
+      "version": "17.0.0",
+      "package": "@angular/router",
+      "fixes_generated": 0,
+      "success": true
+    },
+    {
+      "timestamp": 1770733204.2728546,
+      "action": "apply_package_fixes",
+      "version": "17.0.0",
+      "package": "@angular/router",
+      "status": "completed"
+    },
+    {
+      "timestamp": 1770733206.3704839,
+      "action": "execute_package_npm_install",
+      "version": "17.0.0",
+      "package": "tslib",
+      "command": "npm install tslib@2.6.2 --force",
+      "success": true,
+      "optional": false
+    },
+    {
+      "timestamp": 1770733206.3704944,
+      "action": "generate_package_fixes",
+      "version": "17.0.0",
+      "package": "tslib",
+      "fixes_generated": 0,
+      "success": true,
+      "skipped": true,
+      "reason": "no breaking changes"
+    },
+    {
+      "timestamp": 1770733206.3704963,
+      "action": "apply_package_fixes",
+      "version": "17.0.0",
+      "package": "tslib",
+      "status": "completed"
+    },
+    {
+      "timestamp": 1770733208.6201997,
+      "action": "execute_package_npm_install",
+      "version": "17.0.0",
+      "package": "typescript",
+      "command": "npm install typescript@5.4.5 --force",
+      "success": true,
+      "optional": false
+    },
+    {
+      "timestamp": 1770733209.0467181,
+      "action": "generate_package_fixes",
+      "version": "17.0.0",
+      "package": "typescript",
+      "fixes_generated": 0,
+      "success": true
+    },
+    {
+      "timestamp": 1770733209.0467288,
+      "action": "apply_package_fixes",
+      "version": "17.0.0",
+      "package": "typescript",
+      "status": "completed"
+    },
+    {
+      "timestamp": 1770733211.0135577,
+      "action": "execute_package_npm_install",
+      "version": "17.0.0",
+      "package": "zone.js",
+      "command": "npm install zone.js@0.14.10 --force",
+      "success": true,
+      "optional": false
+    },
+    {
+      "timestamp": 1770733211.0135763,
+      "action": "generate_package_fixes",
+      "version": "17.0.0",
+      "package": "zone.js",
+      "fixes_generated": 0,
+      "success": true,
+      "skipped": true,
+      "reason": "no breaking changes"
+    },
+    {
+      "timestamp": 1770733211.0135784,
+      "action": "apply_package_fixes",
+      "version": "17.0.0",
+      "package": "zone.js",
+      "status": "completed"
+    },
+    {
+      "timestamp": 1770733212.9790685,
+      "action": "finalize_package_installs",
+      "version": "17.0.0",
+      "command": "npm install --force",
+      "success": true
+    },
+    {
+      "timestamp": 1770733225.0407076,
+      "action": "check_build_after_packages",
+      "version": "17.0.0",
+      "status": "failed",
+      "error_count": 1,
+      "build_errors": [
+        {
+          "file_path": "package.json",
+          "line_number": 1,
+          "error_message": "Missing dependency: ./dist/zone",
+          "error_type": "dependency_resolution_error",
+          "severity": "error",
+          "module_name": "./dist/zone",
+          "phase": "check_build_after_packages"
+        }
+      ]
+    },
+    {
+      "timestamp": 1770734765.7163048,
+      "action": "analyze_package_errors",
+      "version": "17.0.0",
+      "error_count": 1,
+      "fix_count": 0,
+      "retry_count": 1,
+      "build_errors": [
+        {
+          "file_path": "package.json",
+          "line_number": 1,
+          "error_message": "Missing dependency: ./dist/zone",
+          "error_type": "dependency_resolution_error",
+          "module_name": "./dist/zone",
+          "error_id": null
+        }
+      ]
+    },
+    {
+      "timestamp": 1770734765.7213442,
+      "action": "apply_package_fixes",
+      "version": "17.0.0",
+      "applied_count": 0,
+      "failed_count": 0,
+      "retry_count": 1
+    },
+    {
+      "timestamp": 1770734778.6749833,
+      "action": "check_build_after_packages",
+      "version": "17.0.0",
+      "status": "failed",
+      "error_count": 1,
+      "build_errors": [
+        {
+          "file_path": "package.json",
+          "line_number": 1,
+          "error_message": "Missing dependency: ./dist/zone",
+          "error_type": "dependency_resolution_error",
+          "severity": "error",
+          "module_name": "./dist/zone",
+          "phase": "check_build_after_packages"
+        }
+      ]
+    },
+    {
+      "timestamp": 1770739460.2432625,
+      "action": "analyze_package_errors",
+      "version": "17.0.0",
+      "error_count": 1,
+      "fix_count": 0,
+      "retry_count": 2,
+      "build_errors": [
+        {
+          "file_path": "package.json",
+          "line_number": 1,
+          "error_message": "Missing dependency: ./dist/zone",
+          "error_type": "dependency_resolution_error",
+          "module_name": "./dist/zone",
+          "error_id": null
+        }
+      ]
+    },
+    {
+      "timestamp": 1770739460.3456948,
+      "action": "apply_package_fixes",
+      "version": "17.0.0",
+      "applied_count": 0,
+      "failed_count": 0,
+      "retry_count": 2
+    },
+    {
+      "timestamp": 1770743122.8753955,
+      "action": "check_build_after_packages",
+      "version": "17.0.0",
+      "status": "failed",
+      "error_count": 1,
+      "build_errors": [
+        {
+          "file_path": "package.json",
+          "line_number": 1,
+          "error_message": "Missing dependency: ./dist/zone",
+          "error_type": "dependency_resolution_error",
+          "severity": "error",
+          "module_name": "./dist/zone",
+          "phase": "check_build_after_packages"
+        }
+      ]
+    },
+    {
+      "timestamp": 1770743135.450258,
+      "action": "analyze_package_errors",
+      "version": "17.0.0",
+      "error_count": 1,
+      "fix_count": 0,
+      "retry_count": 3,
+      "build_errors": [
+        {
+          "file_path": "package.json",
+          "line_number": 1,
+          "error_message": "Missing dependency: ./dist/zone",
+          "error_type": "dependency_resolution_error",
+          "module_name": "./dist/zone",
+          "error_id": null
+        }
+      ]
+    },
+    {
+      "timestamp": 1770743135.5504017,
+      "action": "apply_package_fixes",
+      "version": "17.0.0",
+      "applied_count": 0,
+      "failed_count": 0,
+      "retry_count": 3
+    },
+    {
+      "timestamp": 1770744623.825262,
+      "action": "check_build_after_packages",
+      "version": "17.0.0",
+      "status": "failed",
+      "error_count": 1,
+      "build_errors": [
+        {
+          "file_path": "package.json",
+          "line_number": 1,
+          "error_message": "Missing dependency: ./dist/zone",
+          "error_type": "dependency_resolution_error",
+          "severity": "error",
+          "module_name": "./dist/zone",
+          "phase": "check_build_after_packages"
+        }
+      ]
+    },
+    {
+      "timestamp": 1770744623.9316266,
+      "action": "git_commit_before_ng_update",
+      "version": "17.0.0",
+      "command": "ng update @angular/cli --from=16 --to=17 --migrate-only"
+    },
+    {
+      "timestamp": 1770744635.080826,
+      "action": "execute_command",
+      "version": "17.0.0",
+      "command": "ng update @angular/cli --from=16 --to=17 --migrate-only",
+      "success": true,
+      "output": "Using package manager: npm\nCollecting installed dependencies...\nFound 27 dependencies.\n",
+      "error": null
+    },
+    {
+      "timestamp": 1770744647.7885585,
+      "action": "check_build_after_command",
+      "version": "17.0.0",
+      "status": "failed",
+      "error_count": 1,
+      "build_errors": [
+        {
+          "file_path": "package.json",
+          "line_number": 1,
+          "error_message": "Missing dependency: ./dist/zone",
+          "error_type": "dependency_resolution_error",
+          "severity": "error",
+          "module_name": "./dist/zone",
+          "phase": "check_build_after_command"
+        }
+      ],
+      "command_index": 0,
+      "command": "ng update @angular/cli --from=16 --to=17 --migrate-only",
+      "output": null
+    },
+    {
+      "timestamp": 1770744660.62604,
+      "action": "check_build_after_command",
+      "version": "17.0.0",
+      "status": "failed",
+      "error_count": 1,
+      "build_errors": [
+        {
+          "file_path": "package.json",
+          "line_number": 1,
+          "error_message": "Missing dependency: ./dist/zone",
+          "error_type": "dependency_resolution_error",
+          "severity": "error",
+          "module_name": "./dist/zone",
+          "phase": "check_build_after_command"
+        }
+      ],
+      "command_index": 1,
+      "command": "ng update @angular/cli --from=16 --to=17 --migrate-only",
+      "output": null
+    },
+    {
+      "timestamp": 1770744669.5758567,
+      "action": "analyze_command_errors",
+      "version": "17.0.0",
+      "command_index": 1,
+      "command": "ng update @angular/cli --from=16 --to=17 --migrate-only",
+      "error_count": 1,
+      "fix_count": 0,
+      "retry_count": 1,
+      "build_errors": [
+        {
+          "file_path": "package.json",
+          "line_number": 1,
+          "error_message": "Missing dependency: ./dist/zone",
+          "error_type": "dependency_resolution_error",
+          "module_name": "./dist/zone"
+        }
+      ]
+    },
+    {
+      "timestamp": 1770744669.6719997,
+      "action": "apply_command_fixes",
+      "version": "17.0.0",
+      "command_index": 1,
+      "command": "ng update @angular/cli --from=16 --to=17 --migrate-only",
+      "applied_count": 0,
+      "failed_count": 0,
+      "retry_count": 1,
+      "build_error_fixes": []
+    },
+    {
+      "timestamp": 1770744681.5319257,
+      "action": "check_build_after_command",
+      "version": "17.0.0",
+      "status": "failed",
+      "error_count": 1,
+      "build_errors": [
+        {
+          "file_path": "package.json",
+          "line_number": 1,
+          "error_message": "Missing dependency: ./dist/zone",
+          "error_type": "dependency_resolution_error",
+          "severity": "error",
+          "module_name": "./dist/zone",
+          "phase": "check_build_after_command"
+        }
+      ],
+      "command_index": 1,
+      "command": "ng update @angular/cli --from=16 --to=17 --migrate-only",
+      "output": null
+    },
+    {
+      "timestamp": 1770744691.5655038,
+      "action": "analyze_command_errors",
+      "version": "17.0.0",
+      "command_index": 1,
+      "command": "ng update @angular/cli --from=16 --to=17 --migrate-only",
+      "error_count": 1,
+      "fix_count": 0,
+      "retry_count": 2,
+      "build_errors": [
+        {
+          "file_path": "package.json",
+          "line_number": 1,
+          "error_message": "Missing dependency: ./dist/zone",
+          "error_type": "dependency_resolution_error",
+          "module_name": "./dist/zone"
+        }
+      ]
+    },
+    {
+      "timestamp": 1770744691.588161,
+      "action": "apply_command_fixes",
+      "version": "17.0.0",
+      "command_index": 1,
+      "command": "ng update @angular/cli --from=16 --to=17 --migrate-only",
+      "applied_count": 0,
+      "failed_count": 0,
+      "retry_count": 2,
+      "build_error_fixes": []
+    },
+    {
+      "timestamp": 1770744703.5060651,
+      "action": "check_build_after_command",
+      "version": "17.0.0",
+      "status": "failed",
+      "error_count": 1,
+      "build_errors": [
+        {
+          "file_path": "package.json",
+          "line_number": 1,
+          "error_message": "Missing dependency: ./dist/zone",
+          "error_type": "dependency_resolution_error",
+          "severity": "error",
+          "module_name": "./dist/zone",
+          "phase": "check_build_after_command"
+        }
+      ],
+      "command_index": 1,
+      "command": "ng update @angular/cli --from=16 --to=17 --migrate-only",
+      "output": null
+    },
+    {
+      "timestamp": 1770744713.6955128,
+      "action": "analyze_command_errors",
+      "version": "17.0.0",
+      "command_index": 1,
+      "command": "ng update @angular/cli --from=16 --to=17 --migrate-only",
+      "error_count": 1,
+      "fix_count": 1,
+      "retry_count": 3,
+      "build_errors": [
+        {
+          "file_path": "package.json",
+          "line_number": 1,
+          "error_message": "Missing dependency: ./dist/zone",
+          "error_type": "dependency_resolution_error",
+          "module_name": "./dist/zone"
+        }
+      ]
+    },
+    {
+      "timestamp": 1770744713.7528777,
+      "action": "analyze_dependency_impact_command",
+      "version": "17.0.0",
+      "llm_warnings_count": 0,
+      "kb_warnings_count": 0,
+      "new_warnings_count": 0,
+      "command_index": 1
+    },
+    {
+      "timestamp": 1770744713.7529132,
+      "action": "apply_command_fixes",
+      "version": "17.0.0",
+      "command_index": 1,
+      "command": "ng update @angular/cli --from=16 --to=17 --migrate-only",
+      "applied_count": 1,
+      "failed_count": 0,
+      "retry_count": 3,
+      "build_error_fixes": [
+        {
+          "file_path": "package.json",
+          "description": "[General analysis] Ensure zone.js dependency is properly specified with the correct version after upgrade from 0.13.3 to 0.14.10. The missing ./dist/zone dependency error typically occurs when zone.js is not properly listed in dependencies.",
+          "operation": "insert",
+          "confidence": 0.8,
+          "original_code": "",
+          "fixed_code": "\"zone.js\": \"^0.14.10\"",
+          "error_file": "package.json",
+          "error_line": 1
+        }
+      ]
+    },
+    {
+      "timestamp": 1770744714.0124383,
+      "action": "npm_install_after_package_json_fix",
+      "version": "17.0.0",
+      "success": false
+    },
+    {
+      "timestamp": 1770744718.0906785,
+      "action": "check_build_after_command",
+      "version": "17.0.0",
+      "status": "failed",
+      "error_count": 3,
+      "build_errors": [
+        {
+          "file_path": "package.json",
+          "line_number": 1,
+          "error_message": "Missing dependency: ,",
+          "error_type": "dependency_resolution_error",
+          "severity": "error",
+          "module_name": ",",
+          "phase": "check_build_after_command"
+        },
+        {
+          "file_path": "package.json",
+          "line_number": 1,
+          "error_message": "Missing dependency: ,",
+          "error_type": "dependency_resolution_error",
+          "severity": "error",
+          "module_name": ",",
+          "phase": "check_build_after_command"
+        },
+        {
+          "file_path": "unknown",
+          "line_number": 0,
+          "error_message": "found: /tmp/angular_upgrade_run_i7iqlpt0/angular-14-test/package.json (directory description file): SyntaxError: Expected ',' or '}' after property value in JSON",
+          "error_type": "angular_build_error",
+          "severity": "error",
+          "module_name": null,
+          "phase": "check_build_after_command"
+        }
+      ],
+      "command_index": 1,
+      "command": "ng update @angular/cli --from=16 --to=17 --migrate-only",
+      "output": null
+    },
+    {
+      "timestamp": 1770744718.122708,
+      "action": "git_commit_before_ng_update",
+      "version": "17.0.0",
+      "command": "ng update @angular/core --from=16 --to=17 --migrate-only"
+    },
+    {
+      "timestamp": 1770744723.2877738,
+      "action": "execute_command",
+      "version": "17.0.0",
+      "command": "ng update @angular/core --from=16 --to=17 --migrate-only",
+      "success": false,
+      "output": "Using package manager: npm\nCollecting installed dependencies...\n",
+      "error": "Workspace extension with invalid name (defaultProject) found.\nThe installed Angular CLI version is outdated.\nInstalling a temporary Angular CLI versioned 21.1.3 to perform the update.\n- Installing packages...\n\u2714 Packages successfully installed.\nWorkspace extension with invalid name (defaultProject) found.\nAn unhandled exception occurred: Could not find package.json\nSee \"/tmp/ng-C617ay/angular-errors.log\" for further details.\n"
+    },
+    {
+      "timestamp": 1770744727.0626223,
+      "action": "check_build_after_command",
+      "version": "17.0.0",
+      "status": "failed",
+      "error_count": 3,
+      "build_errors": [
+        {
+          "file_path": "package.json",
+          "line_number": 1,
+          "error_message": "Missing dependency: ,",
+          "error_type": "dependency_resolution_error",
+          "severity": "error",
+          "module_name": ",",
+          "phase": "check_build_after_command"
+        },
+        {
+          "file_path": "package.json",
+          "line_number": 1,
+          "error_message": "Missing dependency: ,",
+          "error_type": "dependency_resolution_error",
+          "severity": "error",
+          "module_name": ",",
+          "phase": "check_build_after_command"
+        },
+        {
+          "file_path": "unknown",
+          "line_number": 0,
+          "error_message": "found: /tmp/angular_upgrade_run_i7iqlpt0/angular-14-test/package.json (directory description file): SyntaxError: Expected ',' or '}' after property value in JSON",
+          "error_type": "angular_build_error",
+          "severity": "error",
+          "module_name": null,
+          "phase": "check_build_after_command"
+        }
+      ],
+      "command_index": 1,
+      "command": "ng update @angular/core --from=16 --to=17 --migrate-only",
+      "output": null
+    },
+    {
+      "timestamp": 1770744730.7085607,
+      "action": "check_build_after_command",
+      "version": "17.0.0",
+      "status": "failed",
+      "error_count": 3,
+      "build_errors": [
+        {
+          "file_path": "package.json",
+          "line_number": 1,
+          "error_message": "Missing dependency: ,",
+          "error_type": "dependency_resolution_error",
+          "severity": "error",
+          "module_name": ",",
+          "phase": "check_build_after_command"
+        },
+        {
+          "file_path": "package.json",
+          "line_number": 1,
+          "error_message": "Missing dependency: ,",
+          "error_type": "dependency_resolution_error",
+          "severity": "error",
+          "module_name": ",",
+          "phase": "check_build_after_command"
+        },
+        {
+          "file_path": "unknown",
+          "line_number": 0,
+          "error_message": "found: /tmp/angular_upgrade_run_i7iqlpt0/angular-14-test/package.json (directory description file): SyntaxError: Expected ',' or '}' after property value in JSON",
+          "error_type": "angular_build_error",
+          "severity": "error",
+          "module_name": null,
+          "phase": "check_build_after_command"
+        }
+      ],
+      "command_index": 2,
+      "command": "ng update @angular/core --from=16 --to=17 --migrate-only",
+      "output": null
+    },
+    {
+      "timestamp": 1770744748.7090206,
+      "action": "analyze_command_errors",
+      "version": "17.0.0",
+      "command_index": 2,
+      "command": "ng update @angular/core --from=16 --to=17 --migrate-only",
+      "error_count": 3,
+      "fix_count": 1,
+      "retry_count": 1,
+      "build_errors": [
+        {
+          "file_path": "package.json",
+          "line_number": 1,
+          "error_message": "Missing dependency: ,",
+          "error_type": "dependency_resolution_error",
+          "module_name": ","
+        },
+        {
+          "file_path": "package.json",
+          "line_number": 1,
+          "error_message": "Missing dependency: ,",
+          "error_type": "dependency_resolution_error",
+          "module_name": ","
+        },
+        {
+          "file_path": "unknown",
+          "line_number": 0,
+          "error_message": "found: /tmp/angular_upgrade_run_i7iqlpt0/angular-14-test/package.json (directory description file): SyntaxError: Expected ',' or '}' after property value in JSON",
+          "error_type": "angular_build_error",
+          "module_name": null
+        }
+      ]
+    },
+    {
+      "timestamp": 1770744748.7145302,
+      "action": "analyze_dependency_impact_command",
+      "version": "17.0.0",
+      "llm_warnings_count": 0,
+      "kb_warnings_count": 0,
+      "new_warnings_count": 0,
+      "command_index": 2
+    },
+    {
+      "timestamp": 1770744748.7145655,
+      "action": "apply_command_fixes",
+      "version": "17.0.0",
+      "command_index": 2,
+      "command": "ng update @angular/core --from=16 --to=17 --migrate-only",
+      "applied_count": 1,
+      "failed_count": 0,
+      "retry_count": 1,
+      "build_error_fixes": [
+        {
+          "file_path": "package.json",
+          "description": "[Pattern-matched] Fix JSON syntax error in package.json - need to examine file content to identify specific syntax issue (trailing comma, missing comma, or malformed property value)",
+          "operation": "replace",
+          "confidence": 0.2994285714285715,
+          "original_code": "",
+          "fixed_code": "",
+          "error_file": "unknown",
+          "error_line": 0
+        }
+      ]
+    },
+    {
+      "timestamp": 1770744748.9901335,
+      "action": "npm_install_after_package_json_fix",
+      "version": "17.0.0",
+      "success": false
+    },
+    {
+      "timestamp": 1770744750.213548,
+      "action": "check_build_after_command",
+      "version": "17.0.0",
+      "status": "failed",
+      "error_count": 1,
+      "build_errors": [
+        {
+          "file_path": "unknown",
+          "line_number": 0,
+          "error_message": "found: You seem to not be depending on \"@angular/core\". This is an error.",
+          "error_type": "angular_build_error",
+          "severity": "error",
+          "module_name": null,
+          "phase": "check_build_after_command"
+        }
+      ],
+      "command_index": 2,
+      "command": "ng update @angular/core --from=16 --to=17 --migrate-only",
+      "output": null
+    },
+    {
+      "timestamp": 1770744765.6123183,
+      "action": "analyze_command_errors",
+      "version": "17.0.0",
+      "command_index": 2,
+      "command": "ng update @angular/core --from=16 --to=17 --migrate-only",
+      "error_count": 1,
+      "fix_count": 1,
+      "retry_count": 2,
+      "build_errors": [
+        {
+          "file_path": "unknown",
+          "line_number": 0,
+          "error_message": "found: You seem to not be depending on \"@angular/core\". This is an error.",
+          "error_type": "angular_build_error",
+          "module_name": null
+        }
+      ]
+    },
+    {
+      "timestamp": 1770744765.7015803,
+      "action": "apply_command_fixes",
+      "version": "17.0.0",
+      "command_index": 2,
+      "command": "ng update @angular/core --from=16 --to=17 --migrate-only",
+      "applied_count": 0,
+      "failed_count": 1,
+      "retry_count": 2,
+      "build_error_fixes": []
+    },
+    {
+      "timestamp": 1770744766.7260318,
+      "action": "check_build_after_command",
+      "version": "17.0.0",
+      "status": "failed",
+      "error_count": 1,
+      "build_errors": [
+        {
+          "file_path": "unknown",
+          "line_number": 0,
+          "error_message": "found: You seem to not be depending on \"@angular/core\". This is an error.",
+          "error_type": "angular_build_error",
+          "severity": "error",
+          "module_name": null,
+          "phase": "check_build_after_command"
+        }
+      ],
+      "command_index": 2,
+      "command": "ng update @angular/core --from=16 --to=17 --migrate-only",
+      "output": null
+    },
+    {
+      "timestamp": 1770744777.4842587,
+      "action": "analyze_command_errors",
+      "version": "17.0.0",
+      "command_index": 2,
+      "command": "ng update @angular/core --from=16 --to=17 --migrate-only",
+      "error_count": 1,
+      "fix_count": 1,
+      "retry_count": 3,
+      "build_errors": [
+        {
+          "file_path": "unknown",
+          "line_number": 0,
+          "error_message": "found: You seem to not be depending on \"@angular/core\". This is an error.",
+          "error_type": "angular_build_error",
+          "module_name": null
+        }
+      ]
+    },
+    {
+      "timestamp": 1770744777.486404,
+      "action": "apply_command_fixes",
+      "version": "17.0.0",
+      "command_index": 2,
+      "command": "ng update @angular/core --from=16 --to=17 --migrate-only",
+      "applied_count": 0,
+      "failed_count": 1,
+      "retry_count": 3,
+      "build_error_fixes": []
+    },
+    {
+      "timestamp": 1770744778.4027767,
+      "action": "check_build_after_command",
+      "version": "17.0.0",
+      "status": "failed",
+      "error_count": 1,
+      "build_errors": [
+        {
+          "file_path": "unknown",
+          "line_number": 0,
+          "error_message": "found: You seem to not be depending on \"@angular/core\". This is an error.",
+          "error_type": "angular_build_error",
+          "severity": "error",
+          "module_name": null,
+          "phase": "check_build_after_command"
+        }
+      ],
+      "command_index": 2,
+      "command": "ng update @angular/core --from=16 --to=17 --migrate-only",
+      "output": null
+    },
+    {
+      "timestamp": 1770744778.4084017,
+      "action": "detect_test_frameworks",
+      "version": "17.0.0",
+      "unit_framework": "jest",
+      "e2e_framework": null,
+      "frameworks_to_test": [
+        "unit"
+      ]
+    },
+    {
+      "timestamp": 1770744778.5008855,
+      "action": "verify_tests",
+      "version": "17.0.0",
+      "status": "passing",
+      "failure_count": 0,
+      "retry_count": 0,
+      "test_type": "unit"
+    },
+    {
+      "timestamp": 1770744778.5167553,
+      "action": "check_version_completion",
+      "version": "17.0.0",
+      "commands_completed": true,
+      "deprecations_completed": true,
+      "build_status": "failed"
+    }
+  ],
+  "applied_fixes": [
+    {
+      "file_path": "package.json",
+      "original_code": "",
+      "fixed_code": "\"zone.js\": \"^0.14.10\"",
+      "description": "[General analysis] Ensure zone.js dependency is properly specified with the correct version after upgrade from 0.13.3 to 0.14.10. The missing ./dist/zone dependency error typically occurs when zone.js is not properly listed in dependencies.",
+      "confidence": 0.8,
+      "operation": "insert",
+      "line_number": 0,
+      "insert_after": "\"dependencies\": {",
+      "insert_before": "",
+      "error_file": "package.json",
+      "error_line": 1,
+      "version": "17.0.0"
+    },
+    {
+      "file_path": "package.json",
+      "original_code": "",
+      "fixed_code": "",
+      "description": "[Pattern-matched] Fix JSON syntax error in package.json - need to examine file content to identify specific syntax issue (trailing comma, missing comma, or malformed property value)",
+      "confidence": 0.2994285714285715,
+      "operation": "replace",
+      "line_number": 0,
+      "insert_after": "",
+      "insert_before": "",
+      "error_file": "unknown",
+      "error_line": 0,
+      "version": "17.0.0"
+    }
+  ],
+  "dependency_warnings": [],
+  "analyzed_packages": [
+    {
+      "version": "17.0.0",
+      "source_version": "16.0.0",
+      "packages": [
+        {
+          "name": "@angular-devkit/build-angular",
+          "currentVersion": "16.2.16",
+          "targetVersion": "17.3.17"
+        },
+        {
+          "name": "@angular/animations",
+          "currentVersion": "16.2.12",
+          "targetVersion": "17.3.12"
+        },
+        {
+          "name": "@angular/cli",
+          "currentVersion": "16.2.16",
+          "targetVersion": "17.3.17"
+        },
+        {
+          "name": "@angular/common",
+          "currentVersion": "16.2.12",
+          "targetVersion": "17.3.12"
+        },
+        {
+          "name": "@angular/compiler",
+          "currentVersion": "16.2.12",
+          "targetVersion": "17.3.12"
+        },
+        {
+          "name": "@angular/compiler-cli",
+          "currentVersion": "16.2.12",
+          "targetVersion": "17.3.12"
+        },
+        {
+          "name": "@angular/core",
+          "currentVersion": "16.2.12",
+          "targetVersion": "17.3.12"
+        },
+        {
+          "name": "@angular/forms",
+          "currentVersion": "16.2.12",
+          "targetVersion": "17.3.12"
+        },
+        {
+          "name": "@angular/platform-browser",
+          "currentVersion": "16.2.12",
+          "targetVersion": "17.3.12"
+        },
+        {
+          "name": "@angular/platform-browser-dynamic",
+          "currentVersion": "16.2.12",
+          "targetVersion": "17.3.12"
+        },
+        {
+          "name": "@angular/router",
+          "currentVersion": "16.2.12",
+          "targetVersion": "17.3.12"
+        },
+        {
+          "name": "tslib",
+          "currentVersion": "2.6.1",
+          "targetVersion": "2.6.2"
+        },
+        {
+          "name": "typescript",
+          "currentVersion": "4.9.5",
+          "targetVersion": "5.4.5"
+        },
+        {
+          "name": "zone.js",
+          "currentVersion": "0.13.3",
+          "targetVersion": "0.14.10"
+        }
+      ],
+      "total_count": 14
+    }
+  ]
+}
