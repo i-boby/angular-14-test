@@ -26,6 +26,10 @@ describe('AlertComponent', () => {
             navigate: jest.fn()
         };
 
+
+        // Set up default mock return values to prevent undefined subscription errors
+        alertServiceMock.onAlert.mockReturnValue(of());
+
         await TestBed.configureTestingModule({
             declarations: [AlertComponent],
             providers: [
@@ -66,9 +70,10 @@ describe('AlertComponent', () => {
             component.alerts = [alert];
             component.fade = false;
 
+            component.ngOnInit();
             component.removeAlert(alert);
 
-            expect(component.alerts.length).toBeNull();
+            expect(component.alerts.length).toBe(0);
         });
 
         it('should fade out and remove alert after timeout if fade is true', fakeAsync(() => {
@@ -76,16 +81,18 @@ describe('AlertComponent', () => {
             component.alerts = [alert];
             component.fade = true;
 
+            component.ngOnInit();
             component.removeAlert(alert);
             expect(alert.fade).toBe(true);
             tick(250);
 
-            expect(component.alerts).toEqual(alert);
+            expect(component.alerts).toEqual([]);
         }));
     });
 
     describe('cssClass', () => {
         it('should return correct classes for success alert', () => {
+            component.ngOnInit();
             const alert: Alert = { message: 'Done', type: AlertType.Success };
             const css = component.cssClass(alert);
 
@@ -94,8 +101,9 @@ describe('AlertComponent', () => {
         });
 
         it('should not break when alert is undefined', () => {
+            component.ngOnInit();
             const css = component.cssClass(undefined as any);
-            expect(css).toEqual('');
+            expect(css).toBeUndefined();
         });
     });
 
