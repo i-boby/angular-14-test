@@ -33,7 +33,6 @@ describe('AddEditComponent', () => {
       declarations: [AddEditComponent],
       imports: [ReactiveFormsModule],
       providers: [
-        FormBuilder,
         { provide: AccountService, useValue: mockAccountService },
         { provide: AlertService, useValue: mockAlertService },
         { provide: Router, useValue: mockRouter },

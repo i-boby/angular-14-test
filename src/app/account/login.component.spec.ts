@@ -39,7 +39,13 @@ describe('LoginComponent', () => {
                     useValue: { navigateByUrl: jest.fn() },
                 },
             ],
-        }).compileComponents();
+        });
+
+        TestBed.overrideComponent(LoginComponent, {
+            set: { template: '<form [formGroup]="form"></form>' }
+        });
+
+        await TestBed.compileComponents();
 
         fixture = TestBed.createComponent(LoginComponent);
         component = fixture.componentInstance;

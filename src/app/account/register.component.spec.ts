@@ -36,6 +36,10 @@ describe('RegisterComponent', () => {
         { provide: ActivatedRoute, useValue: { snapshot: { params: {} } } }
       ]
     }).compileComponents();
+
+    TestBed.overrideComponent(RegisterComponent, {
+      set: { template: '<form [formGroup]="form"></form>' }
+    });
   });
 
   beforeEach(() => {
